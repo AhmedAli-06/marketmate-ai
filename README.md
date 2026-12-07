@@ -61,10 +61,10 @@ Without a key every AI feature returns a labelled deterministic fallback, so the
 | Gate | Status |
 |---|---|
 | Tests | ![tests](https://img.shields.io/badge/tests-248%20passing-brightgreen) `npm test` |
-| Coverage | ![coverage](https://img.shields.io/badge/coverage-services%20%26%20middleware-brightgreen) `npm run test:coverage` |
+| Coverage | ![coverage](https://img.shields.io/badge/coverage-96%25%20services%20%C2%B7%2095%25%20controllers-brightgreen) `npm run test:coverage` |
 | Lint | ![lint](https://img.shields.io/badge/eslint-0%20errors-brightgreen) `npm run lint` |
 | Formatting | ![format](https://img.shields.io/badge/prettier-clean-brightgreen) `npm run format:check` |
-| CI | ![ci](https://img.shields.io/badge/ci-lint%20%C2%B7%20test%20%C2%B7%20build-blue) `.github/workflows/ci.yml` |
+| CI | [![CI](https://github.com/AhmedAli-06/marketmate-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/AhmedAli-06/marketmate-ai/actions/workflows/ci.yml) lint → tests → coverage → build |
 | Accessibility | axe checks in every component test, skip link, focus-visible, labelled charts |
 
 ```bash
