@@ -24,3 +24,4 @@ Format: `YYYY-MM-DD | task id | what was done`
 2026-12-07 | T19.1 | Seed tuned to Growth Score 58 with three clear weak spots, pending One Move, Pulse occasion and two poster presets.
 2026-12-07 | T19.2 | README and demo script reordered around Growth Score → One Move → Voice → Simulator → Poster → Analytics.
 2026-12-07 | T19.3 | Design QA and full route smoke: client build passes; all pages load with no page errors.
+2026-12-07 | Deploy | Product photos, warm dark-mode palette, Vercel catch-all API function and live production deploy at https://marketmate-ai-two.vercel.app.

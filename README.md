@@ -2,6 +2,8 @@
 
 **Your marketing, one move a day.**
 
+**Live demo:** https://marketmate-ai-two.vercel.app — `demo@marketmate.ai` / `Demo@1234`
+
 MarketMate AI is a working prototype of a marketing assistant for small local businesses — cafés, shops and home businesses. Create a profile, add products, generate content, plan a campaign, understand customer segments, view analytics and get profit-safe offers, all without an agency.
 
 ## Stack
