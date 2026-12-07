@@ -73,10 +73,25 @@ registers jest-dom matchers, extends `expect` with `toHaveNoViolations`, and stu
 
 ## Coverage
 
-`npm run test:coverage` writes `coverage/` (text summary + browsable HTML). Line coverage is
-concentrated in the layers that carry business risk — services, validation, middleware and the
-simulator — rather than in presentational page code, because those are the places a silent bug
-would cost a business money.
+`npm run test:coverage` writes `coverage/` (text summary + browsable HTML). Coverage is
+deliberately concentrated on the layers that carry business risk instead of on presentational page
+code, because a silent bug in a service costs a business money while a missing test on a static
+marketing panel costs nothing:
+
+| Area | Lines | Functions |
+|---|---|---|
+| `server/src/services` | 96% | 94% |
+| `server/src/controllers` | 95% | 100% |
+| `server/src/models` | 97% | 93% |
+| `server/src/middleware` | 93% | 88% |
+| `server/src/routes` | 100% | 100% |
+| `server/src/utils` | 100% | 94% |
+| `client/src/utils` | 88% | 92% |
+| Project total (all files) | 30% | 76% |
+
+The project-wide line number is low because every route file, layout and presentational page is
+counted; the server (API surface, validation, auth, aggregates) — the part that can leak data or
+compute a wrong number — sits at 93–100%.
 
 ## Manual smoke test (before a release)
 
