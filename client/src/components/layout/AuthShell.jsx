@@ -30,8 +30,7 @@ export default function AuthShell({ children }) {
             <span className="text-[#A1A1AA]">Not just your next post.</span>
           </h1>
           <p className="mt-4 max-w-md text-body text-[#A1A1AA]">
-            Content, campaigns, customer segments, and profit-checked offers in one calm workspace built for local
-            businesses.
+            Content, campaigns, customer segments, and profit-checked offers in one calm workspace built for local businesses.
           </p>
 
           <div className="mt-8 rounded-lg border border-[#24242A] bg-[#121216] p-5 shadow-2xl">
@@ -66,9 +65,7 @@ export default function AuthShell({ children }) {
           </div>
         </motion.div>
 
-        <p className="font-mono text-micro text-[#71717A]">
-          Built for cafés, retail shops, salons &amp; cloud kitchens.
-        </p>
+        <p className="font-mono text-micro text-[#71717A]">Built for cafés, retail shops, salons &amp; cloud kitchens.</p>
       </section>
 
       <section className="flex min-h-screen items-center justify-center bg-surface p-5 sm:p-8">

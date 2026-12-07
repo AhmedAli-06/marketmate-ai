@@ -10,11 +10,7 @@ export const businessCase = {
   revenueModel: [
     { plan: 'Free', price: '₹0', includes: '1 business, 10 AI generations/month, basic analytics' },
     { plan: 'Starter', price: '₹299/mo', includes: '100 generations, campaign planner, segments' },
-    {
-      plan: 'Growth',
-      price: '₹799/mo',
-      includes: 'Unlimited generations, advanced analytics, improvement reports, 3 users',
-    },
+    { plan: 'Growth', price: '₹799/mo', includes: 'Unlimited generations, advanced analytics, improvement reports, 3 users' },
     { plan: 'Add-ons', price: 'Pay per use', includes: 'Done-for-you content packs, festival campaign packs' },
   ],
   revenueNote: 'Also planned: referral commission from partner print and ad-credit vendors.',

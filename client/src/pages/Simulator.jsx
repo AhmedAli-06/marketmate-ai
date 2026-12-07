@@ -1,7 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, Calculator, TrendingDown, TrendingUp } from 'lucide-react';
-import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import PageHeader from '../components/ui/PageHeader.jsx';
 import Card, { CardHeader } from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
@@ -11,7 +20,6 @@ import { CardSkeleton } from '../components/ui/Skeleton.jsx';
 import { Field, Select, Slider } from '../components/ui/Fields.jsx';
 import * as productApi from '../api/business.js';
 import { inr } from '../utils/format.js';
-import { simulateOffer } from '../utils/simulator.js';
 
 const TOOLTIP_STYLE = {
   background: 'var(--surface)',
@@ -28,9 +36,7 @@ export default function Simulator() {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [productId, setProductId] = useState(
-    searchParams.get('productId') || prefill.productId || prefill.productIds?.[0] || ''
-  );
+  const [productId, setProductId] = useState(searchParams.get('productId') || prefill.productId || prefill.productIds?.[0] || '');
   const [discount, setDiscount] = useState(
     Math.min(60, Math.max(0, Number(searchParams.get('discount') ?? prefill.discountPercent) || 10))
   );
@@ -54,13 +60,27 @@ export default function Simulator() {
 
   const product = products.find((item) => item.id === productId) || null;
   const price = Number(product?.price) || 0;
-  const cost = product?.cost != null ? Number(product.cost) : null;
+  const cost = product?.cost != null ? Number(product.cost) : price * 0.4;
+  const costEstimated = product?.cost == null;
 
-  const math = useMemo(
-    () => simulateOffer({ price, cost, discountPercent: discount, baseUnits, extraCustomers, adSpend }),
-    [price, cost, discount, baseUnits, extraCustomers, adSpend]
-  );
-  const costEstimated = math.costEstimated;
+  const math = useMemo(() => {
+    const fullMargin = price - cost;
+    const offerPrice = price * (1 - discount / 100);
+    const offerMargin = offerPrice - cost;
+    const baselineProfit = fullMargin * baseUnits;
+    const units = baseUnits + extraCustomers;
+    const revenue = offerPrice * units;
+    const profit = offerMargin * units - adSpend;
+    const breakEvenExtra =
+      offerMargin > 0 ? Math.max(0, Math.ceil((baselineProfit + adSpend) / offerMargin - baseUnits)) : null;
+    const marginPercent = price ? (offerMargin / price) * 100 : 0;
+    const maxX = Math.max(200, extraCustomers * 2, breakEvenExtra ? Math.min(600, breakEvenExtra * 1.4) : 0);
+    const chart = Array.from({ length: 31 }, (_, index) => {
+      const x = Math.round((maxX / 30) * index);
+      return { extra: x, profit: Math.round((offerMargin * (baseUnits + x) - adSpend) * 100) / 100 };
+    });
+    return { fullMargin, offerPrice, offerMargin, baselineProfit, units, revenue, profit, breakEvenExtra, marginPercent, chart, maxX };
+  }, [price, cost, discount, baseUnits, extraCustomers, adSpend]);
 
   if (loading) {
     return (
@@ -72,18 +92,7 @@ export default function Simulator() {
   }
 
   if (error) {
-    return (
-      <EmptyState
-        icon="chart"
-        title="Could not load products"
-        description={error}
-        action={
-          <Button as={Link} to="/products">
-            Open products
-          </Button>
-        }
-      />
-    );
+    return <EmptyState icon="chart" title="Could not load products" description={error} action={<Button as={Link} to="/products">Open products</Button>} />;
   }
 
   if (!products.length) {
@@ -92,11 +101,7 @@ export default function Simulator() {
         icon="chart"
         title="Add a product first"
         description="The simulator needs a price and a cost before it can show honest profit numbers."
-        action={
-          <Button as={Link} to="/products">
-            Add a product
-          </Button>
-        }
+        action={<Button as={Link} to="/products">Add a product</Button>}
       />
     );
   }
@@ -134,33 +139,9 @@ export default function Simulator() {
               )}
             </Field>
 
-            <Slider
-              label="Discount"
-              value={discount}
-              min={0}
-              max={60}
-              step={1}
-              onChange={setDiscount}
-              format={(value) => `${value}%`}
-            />
-            <Slider
-              label="Normal monthly units"
-              value={baseUnits}
-              min={10}
-              max={300}
-              step={10}
-              onChange={setBaseUnits}
-              format={(value) => `${value} orders`}
-            />
-            <Slider
-              label="Extra customers"
-              value={extraCustomers}
-              min={0}
-              max={300}
-              step={1}
-              onChange={setExtraCustomers}
-              format={(value) => `+${value}`}
-            />
+            <Slider label="Discount" value={discount} min={0} max={60} step={1} onChange={setDiscount} format={(value) => `${value}%`} />
+            <Slider label="Normal monthly units" value={baseUnits} min={10} max={300} step={10} onChange={setBaseUnits} format={(value) => `${value} orders`} />
+            <Slider label="Extra customers" value={extraCustomers} min={0} max={300} step={1} onChange={setExtraCustomers} format={(value) => `+${value}`} />
             <Slider label="Ad spend" value={adSpend} min={0} max={5000} step={100} onChange={setAdSpend} format={inr} />
 
             <div className="rounded-md bg-surface-2 p-3 text-small text-ink-2">
@@ -170,24 +151,12 @@ export default function Simulator() {
               </div>
               <div className="mt-1 flex items-center justify-between gap-2">
                 <span>Profit per order</span>
-                <span className={`tabular font-medium ${math.offerMargin < 0 ? 'text-bad' : 'text-ink'}`}>
-                  {inr(math.offerMargin)}
-                </span>
+                <span className={`tabular font-medium ${math.offerMargin < 0 ? 'text-bad' : 'text-ink'}`}>{inr(math.offerMargin)}</span>
               </div>
-              {costEstimated && (
-                <p className="mt-2 text-warn">
-                  Cost is not set for this product, so 40% of price is used as an estimate.
-                </p>
-              )}
+              {costEstimated && <p className="mt-2 text-warn">Cost is not set for this product, so 40% of price is used as an estimate.</p>}
             </div>
 
-            <Button
-              as={Link}
-              to="/planner"
-              state={{ prefill: { productIds: [productId] } }}
-              variant="secondary"
-              className="w-full"
-            >
+            <Button as={Link} to="/planner" state={{ prefill: { productIds: [productId] } }} variant="secondary" className="w-full">
               Use this product in a campaign <ArrowRight size={16} />
             </Button>
           </div>
@@ -197,18 +166,12 @@ export default function Simulator() {
           <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
             <Card variant="hero" className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Profit this month</p>
-              <p
-                className={`tabular mt-1.5 font-display text-display-sm font-semibold ${negative ? 'text-bad' : 'text-ink'}`}
-              >
-                {inr(math.profit)}
-              </p>
+              <p className={`tabular mt-1.5 font-display text-display-sm font-semibold ${negative ? 'text-bad' : 'text-ink'}`}>{inr(math.profit)}</p>
               <p className="mt-1 text-small text-ink-3">with offer &amp; spend</p>
             </Card>
             <Card className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Vs. today</p>
-              <p
-                className={`tabular mt-1.5 flex items-center gap-1 font-display text-display-sm font-semibold ${losing ? 'text-bad' : 'text-good'}`}
-              >
+              <p className={`tabular mt-1.5 flex items-center gap-1 font-display text-display-sm font-semibold ${losing ? 'text-bad' : 'text-good'}`}>
                 {losing ? <TrendingDown size={18} /> : <TrendingUp size={18} />}
                 {math.profit - math.baselineProfit >= 0 ? '+' : '−'}
                 {inr(Math.abs(math.profit - math.baselineProfit))}
@@ -217,9 +180,7 @@ export default function Simulator() {
             </Card>
             <Card className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Margin after offer</p>
-              <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">
-                {math.marginPercent.toFixed(1)}%
-              </p>
+              <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">{math.marginPercent.toFixed(1)}%</p>
               <Badge dot tone={lowMargin ? 'bad' : 'good'} className="mt-1.5">
                 {lowMargin ? 'Below 10% floor' : 'Safe margin'}
               </Badge>
@@ -234,10 +195,7 @@ export default function Simulator() {
           </div>
 
           {(negative || losing || lowMargin) && (
-            <div
-              className="flex items-start gap-2 rounded-md border border-warn/30 bg-warn-soft px-4 py-3 text-small text-warn"
-              role="alert"
-            >
+            <div className="flex items-start gap-2 rounded-md border border-warn/30 bg-warn-soft px-4 py-3 text-small text-warn" role="alert">
               <AlertTriangle size={17} className="mt-0.5 shrink-0" />
               <span>
                 {negative
@@ -255,11 +213,7 @@ export default function Simulator() {
               title="Profit as extra customers arrive"
               subtitle={`Each additional order adds ${inr(math.offerMargin)} of margin. The dashed line is today's profit.`}
             />
-            <div
-              className="h-[320px] w-full"
-              role="img"
-              aria-label="Area chart of projected profit as extra orders increase, with the break-even line marked"
-            >
+            <div className="h-[320px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={math.chart} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
                   <defs>
@@ -269,61 +223,28 @@ export default function Simulator() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 6" />
-                  <XAxis
-                    dataKey="extra"
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11, fill: 'var(--ink-3)' }}
-                    tickFormatter={(value) => `+${value}`}
-                  />
-                  <YAxis
-                    tickLine={false}
-                    axisLine={false}
-                    tick={{ fontSize: 11, fill: 'var(--ink-3)' }}
-                    tickFormatter={(value) => inr(value)}
-                    width={70}
-                  />
+                  <XAxis dataKey="extra" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} tickFormatter={(value) => `+${value}`} />
+                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} tickFormatter={(value) => inr(value)} width={70} />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
                     labelFormatter={(value) => `+${value} extra customers`}
                     formatter={(value) => [inr(value), 'Profit']}
                   />
-                  <ReferenceLine
-                    y={math.baselineProfit}
-                    stroke="var(--ink-3)"
-                    strokeDasharray="5 5"
-                    label={{ value: 'Today', fill: 'var(--ink-3)', fontSize: 11 }}
-                  />
+                  <ReferenceLine y={math.baselineProfit} stroke="var(--ink-3)" strokeDasharray="5 5" label={{ value: 'Today', fill: 'var(--ink-3)', fontSize: 11 }} />
                   {math.breakEvenExtra != null && math.breakEvenExtra <= math.maxX && (
                     <ReferenceLine
-                      x={
-                        math.chart.reduce(
-                          (closest, point) =>
-                            Math.abs(point.extra - math.breakEvenExtra) < Math.abs(closest.extra - math.breakEvenExtra)
-                              ? point
-                              : closest,
-                          math.chart[0]
-                        ).extra
-                      }
+                      x={math.chart.reduce((closest, point) => (Math.abs(point.extra - math.breakEvenExtra) < Math.abs(closest.extra - math.breakEvenExtra) ? point : closest), math.chart[0]).extra}
                       stroke="var(--info)"
                       strokeDasharray="4 4"
                       label={{ value: 'Break-even', fill: 'var(--info)', fontSize: 11 }}
                     />
                   )}
-                  <Area
-                    type="monotone"
-                    dataKey="profit"
-                    stroke="var(--accent)"
-                    strokeWidth={2.5}
-                    fill="url(#profitFill)"
-                    activeDot={{ r: 4 }}
-                  />
+                  <Area type="monotone" dataKey="profit" stroke="var(--accent)" strokeWidth={2.5} fill="url(#profitFill)" activeDot={{ r: 4 }} />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
             <p className="mt-2 text-small text-ink-3">
-              Projected revenue {inr(math.revenue)} from {math.units} orders · offer price {inr(math.offerPrice)} ·
-              discount {discount}%.
+              Projected revenue {inr(math.revenue)} from {math.units} orders · offer price {inr(math.offerPrice)} · discount {discount}%.
             </p>
           </Card>
         </div>

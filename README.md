@@ -44,36 +44,7 @@ Without a key every AI feature returns a labelled deterministic fallback, so the
 
 ## Screenshots
 
-| Dashboard | Dark mode |
-|---|---|
-| ![Dashboard](docs/screenshots/dashboard.png) | ![Dashboard in dark mode](docs/screenshots/dashboard-dark.png) |
-
-| Analytics | Customers |
-|---|---|
-| ![Analytics](docs/screenshots/analytics.png) | ![Customer segments](docs/screenshots/customers.png) |
-
-| Products | Poster Studio | Sign in |
-|---|---|---|
-| ![Products](docs/screenshots/products.png) | ![Poster Studio](docs/screenshots/poster.png) | ![Sign in](docs/screenshots/login.png) |
-
-## Quality
-
-| Gate | Status |
-|---|---|
-| Tests | ![tests](https://img.shields.io/badge/tests-248%20passing-brightgreen) `npm test` |
-| Coverage | ![coverage](https://img.shields.io/badge/coverage-services%20%26%20middleware-brightgreen) `npm run test:coverage` |
-| Lint | ![lint](https://img.shields.io/badge/eslint-0%20errors-brightgreen) `npm run lint` |
-| Formatting | ![format](https://img.shields.io/badge/prettier-clean-brightgreen) `npm run format:check` |
-| CI | ![ci](https://img.shields.io/badge/ci-lint%20%C2%B7%20test%20%C2%B7%20build-blue) `.github/workflows/ci.yml` |
-| Accessibility | axe checks in every component test, skip link, focus-visible, labelled charts |
-
-```bash
-npm run verify   # lint + format check + tests + production build, exactly what CI runs
-```
-
-* [Testing](docs/TESTING.md) — what the suite covers and how to add a test.
-* [Security](docs/SECURITY.md) — threat model and the controls that are actually implemented.
-* [Performance](docs/PERFORMANCE.md) — budgets, code splitting, indexes and caching.
+Add screenshots of the dashboard, Poster Studio and Analytics here before submitting the hackathon entry.
 
 ## Demo script (5 min)
 

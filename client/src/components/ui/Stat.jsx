@@ -32,11 +32,7 @@ export default function Stat({
       </div>
       {(delta || hint) && (
         <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          {delta && (
-            <span className={clsx('rounded-sm px-1.5 py-0.5 font-mono text-micro font-medium', DELTA_TONES[tone])}>
-              {delta}
-            </span>
-          )}
+          {delta && <span className={clsx('rounded-sm px-1.5 py-0.5 font-mono text-micro font-medium', DELTA_TONES[tone])}>{delta}</span>}
           {hint && <span className="text-small text-ink-3">{hint}</span>}
         </div>
       )}

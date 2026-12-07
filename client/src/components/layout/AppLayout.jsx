@@ -75,12 +75,7 @@ function NavItem({ item, collapsed, onNavigate }) {
               aria-hidden="true"
             />
           )}
-          <Icon
-            size={17}
-            strokeWidth={isActive ? 2 : 1.75}
-            className={clsx('shrink-0', isActive ? 'text-ink' : 'text-ink-3')}
-            aria-hidden="true"
-          />
+          <Icon size={17} strokeWidth={isActive ? 2 : 1.75} className={clsx('shrink-0', isActive ? 'text-ink' : 'text-ink-3')} aria-hidden="true" />
           {!collapsed && <span className="truncate">{item.label}</span>}
         </>
       )}
@@ -103,8 +98,7 @@ export default function AppLayout() {
     .toUpperCase();
 
   const currentTitle =
-    ALL_NAV.find((item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`))?.label ||
-    'Workspace';
+    ALL_NAV.find((item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`))?.label || 'Workspace';
 
   const toggleRail = () => {
     setCollapsed((current) => {
@@ -120,9 +114,6 @@ export default function AppLayout() {
 
   return (
     <div className="min-h-screen bg-paper">
-      <a href="#main-content" className="skip-link">
-        Skip to main content
-      </a>
       <aside
         className={clsx(
           'fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-line bg-surface transition-[width] duration-200 ease-calm lg:flex',
@@ -134,20 +125,12 @@ export default function AppLayout() {
         </div>
 
         <nav className="no-scrollbar flex-1 space-y-0.5 overflow-y-auto px-2.5 py-3" aria-label="Main navigation">
-          {!collapsed && (
-            <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-3">
-              Workspace
-            </p>
-          )}
+          {!collapsed && <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-3">Workspace</p>}
           {MAIN_NAV.map((item) => (
             <NavItem key={item.to} item={item} collapsed={collapsed} />
           ))}
           <div className="my-3 border-t border-line" />
-          {!collapsed && (
-            <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-3">
-              Tools
-            </p>
-          )}
+          {!collapsed && <p className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-[0.08em] text-ink-3">Tools</p>}
           {MORE_NAV.map((item) => (
             <NavItem key={item.to} item={item} collapsed={collapsed} />
           ))}
@@ -162,7 +145,6 @@ export default function AppLayout() {
               collapsed && 'justify-center px-0'
             )}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            aria-expanded={!collapsed}
           >
             {collapsed ? <ChevronRight size={16} /> : <ChevronLeft size={16} />}
             {!collapsed && 'Collapse sidebar'}
@@ -170,12 +152,7 @@ export default function AppLayout() {
         </div>
       </aside>
 
-      <div
-        className={clsx(
-          'min-h-screen transition-[padding] duration-200 ease-calm',
-          collapsed ? 'lg:pl-[68px]' : 'lg:pl-[232px]'
-        )}
-      >
+      <div className={clsx('min-h-screen transition-[padding] duration-200 ease-calm', collapsed ? 'lg:pl-[68px]' : 'lg:pl-[232px]')}>
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur-md sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <div className="lg:hidden">
@@ -201,7 +178,6 @@ export default function AppLayout() {
               type="button"
               onClick={toggle}
               aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-              aria-pressed={theme === 'dark'}
               className="flex h-8 w-8 items-center justify-center rounded-sm border border-line bg-surface text-ink-2 transition hover:bg-surface-2 hover:text-ink"
             >
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
@@ -225,8 +201,6 @@ export default function AppLayout() {
         </header>
 
         <motion.main
-          id="main-content"
-          tabIndex={-1}
           key={location.pathname}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
@@ -237,32 +211,13 @@ export default function AppLayout() {
         </motion.main>
       </div>
 
-      <nav
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur-md lg:hidden"
-        aria-label="Mobile navigation"
-      >
+      <nav className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur-md lg:hidden" aria-label="Mobile navigation">
         <div className="grid grid-cols-5 items-end px-2 pb-2 pt-1">
-          <NavLink
-            to="/dashboard"
-            className={({ isActive }) =>
-              clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-ink' : 'text-ink-3'
-              )
-            }
-          >
+          <NavLink to="/dashboard" className={({ isActive }) => clsx('flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium', isActive ? 'text-ink' : 'text-ink-3')}>
             <LayoutDashboard size={19} strokeWidth={1.75} />
             Overview
           </NavLink>
-          <NavLink
-            to="/products"
-            className={({ isActive }) =>
-              clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-ink' : 'text-ink-3'
-              )
-            }
-          >
+          <NavLink to="/products" className={({ isActive }) => clsx('flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium', isActive ? 'text-ink' : 'text-ink-3')}>
             <Package size={19} strokeWidth={1.75} />
             Products
           </NavLink>
@@ -276,15 +231,7 @@ export default function AppLayout() {
               <Plus size={20} strokeWidth={2.2} />
             </button>
           </div>
-          <NavLink
-            to="/analytics"
-            className={({ isActive }) =>
-              clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
-                isActive ? 'text-ink' : 'text-ink-3'
-              )
-            }
-          >
+          <NavLink to="/analytics" className={({ isActive }) => clsx('flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium', isActive ? 'text-ink' : 'text-ink-3')}>
             <BarChart3 size={19} strokeWidth={1.75} />
             Analytics
           </NavLink>
@@ -293,8 +240,6 @@ export default function AppLayout() {
             onClick={() => setMoreOpen(true)}
             className="flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-ink-3"
             aria-label="Open more tools"
-            aria-haspopup="dialog"
-            aria-expanded={moreOpen}
           >
             <Menu size={19} strokeWidth={1.75} />
             More
@@ -306,12 +251,7 @@ export default function AppLayout() {
 
       <Modal open={moreOpen} onClose={() => setMoreOpen(false)} title="Tools" subtitle="All MarketMate modules.">
         <div className="grid grid-cols-2 gap-2">
-          {[
-            { to: '/campaigns', label: 'Campaigns', icon: Megaphone },
-            { to: '/content', label: 'Content Studio', icon: PenLine },
-            { to: '/customers', label: 'Customers', icon: Users },
-            ...MORE_NAV,
-          ].map((item) => {
+          {[{ to: '/campaigns', label: 'Campaigns', icon: Megaphone }, { to: '/content', label: 'Content Studio', icon: PenLine }, { to: '/customers', label: 'Customers', icon: Users }, ...MORE_NAV].map((item) => {
             const Icon = item.icon;
             return (
               <button

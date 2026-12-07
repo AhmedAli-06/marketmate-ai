@@ -25,9 +25,3 @@ Format: `YYYY-MM-DD | task id | what was done`
 2026-12-07 | T19.2 | README and demo script reordered around Growth Score → One Move → Voice → Simulator → Poster → Analytics.
 2026-12-07 | T19.3 | Design QA and full route smoke: client build passes; all pages load with no page errors.
 2026-12-07 | Deploy | Product photos, warm dark-mode palette, Vercel catch-all API function and live production deploy at https://marketmate-ai-two.vercel.app.
-`2026-12-08` | T20.1 | Security hardening pass: helmet CSP, Permissions-Policy, explicit CORS allow-list, 100 kB body cap, zod validation on every route, HS256-only JWTs with issuer check, bcrypt cost 12 (+ timing-safe unknown-email path), global/auth/AI rate limiters, masked production errors, gzip.
-`2026-12-08` | T20.2 | Performance pass: route-level code splitting + vendor chunks, immutable asset caching, composite DB indexes, WAL with synchronous=NORMAL, read-through TTL cache for growth/analytics with write invalidation, bounded list endpoints with paging headers.
-`2026-12-08` | T20.3 | Accessibility pass: skip link, focus-trapped Modal with Escape + focus return, assertive toasts, labelled charts (role=img + aria-label), aria-invalid/aria-describedby on fields, aria-pressed/expanded state, axe assertions on every component test.
-`2026-12-08` | T20.4 | Test suite: Vitest with server (Node) + client (jsdom) projects, Supertest integration tests and Testing Library/jest-axe component tests — 248 tests across 27 files, deterministic via global DB teardown and a single-fork pool.
-`2026-12-08` | T20.5 | Tooling: ESLint flat config (react, hooks, jsx-a11y), Prettier, .editorconfig, `npm run verify` and a GitHub Actions CI workflow running lint, format, tests, coverage and build.
-`2026-12-08` | T20.6 | Docs: TESTING.md, SECURITY.md, PERFORMANCE.md, README quality section with screenshots and badges.

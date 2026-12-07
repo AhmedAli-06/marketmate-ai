@@ -1,16 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  Download,
-  Instagram,
-  MessageCircle,
-  RefreshCw,
-  Search,
-  Sparkles,
-  Upload,
-  Users,
-} from 'lucide-react';
+import { ArrowRight, Download, Instagram, MessageCircle, RefreshCw, Search, Sparkles, Upload, Users } from 'lucide-react';
 import { Cell, Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 import PageHeader from '../components/ui/PageHeader.jsx';
 import Card, { CardHeader } from '../components/ui/Card.jsx';
@@ -28,8 +18,7 @@ import { dateLabel, inr } from '../utils/format.js';
 
 const SEGMENT_COLORS = ['var(--accent)', 'var(--ink)', 'var(--info)', 'var(--good)', 'var(--ink-3)'];
 const CHANNEL_ICON = { instagram: Instagram, whatsapp: MessageCircle };
-const SAMPLE_CSV =
-  'name,phone,email,totalSpent,orderCount,lastOrderAt,source\nAsha Rao,919876543210,asha@example.com,1450,4,2026-11-28,walk-in';
+const SAMPLE_CSV = 'name,phone,email,totalSpent,orderCount,lastOrderAt,source\nAsha Rao,919876543210,asha@example.com,1450,4,2026-11-28,walk-in';
 
 export default function Customers() {
   const toast = useToast();
@@ -163,12 +152,7 @@ export default function Customers() {
       )}
 
       {!loading && error && (
-        <EmptyState
-          icon="users"
-          title="Could not load customers"
-          description={error}
-          action={<Button onClick={load}>Try again</Button>}
-        />
+        <EmptyState icon="users" title="Could not load customers" description={error} action={<Button onClick={load}>Try again</Button>} />
       )}
 
       {!loading && !error && tab === 'segments' && (
@@ -204,41 +188,19 @@ export default function Customers() {
 
               <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
                 <Card>
-                  <CardHeader
-                    eyebrow="Revenue mix"
-                    title="Where the money comes from"
-                    subtitle={`${inr(totalRevenue)} lifetime customer value across ${totalCustomers} people.`}
-                  />
+                  <CardHeader eyebrow="Revenue mix" title="Where the money comes from" subtitle={`${inr(totalRevenue)} lifetime customer value across ${totalCustomers} people.`} />
                   <div className="grid items-center gap-4 sm:grid-cols-[220px_1fr]">
-                    <div
-                      className="relative mx-auto h-[210px] w-full max-w-[220px]"
-                      role="img"
-                      aria-label="Donut chart of customers grouped by segment"
-                    >
+                    <div className="relative mx-auto h-[210px] w-full max-w-[220px]">
                       <ResponsiveContainer width="100%" height="100%">
                         <PieChart>
-                          <Pie
-                            data={segments}
-                            dataKey="revenue"
-                            nameKey="name"
-                            innerRadius={62}
-                            outerRadius={92}
-                            paddingAngle={2}
-                            stroke="none"
-                          >
+                          <Pie data={segments} dataKey="revenue" nameKey="name" innerRadius={62} outerRadius={92} paddingAngle={2} stroke="none">
                             {segments.map((segment, index) => (
                               <Cell key={segment.name} fill={SEGMENT_COLORS[index % SEGMENT_COLORS.length]} />
                             ))}
                           </Pie>
                           <Tooltip
                             formatter={(value) => inr(value)}
-                            contentStyle={{
-                              background: 'var(--surface)',
-                              border: '1px solid var(--line)',
-                              borderRadius: 12,
-                              boxShadow: 'var(--shadow-2)',
-                              fontSize: 13,
-                            }}
+                            contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 12, boxShadow: 'var(--shadow-2)', fontSize: 13 }}
                           />
                         </PieChart>
                       </ResponsiveContainer>
@@ -252,10 +214,7 @@ export default function Customers() {
                         <div key={segment.name}>
                           <div className="mb-1 flex items-center justify-between gap-2 text-small">
                             <span className="flex items-center gap-2 text-ink-2">
-                              <span
-                                className="h-2.5 w-2.5 rounded-full"
-                                style={{ background: SEGMENT_COLORS[index % SEGMENT_COLORS.length] }}
-                              />
+                              <span className="h-2.5 w-2.5 rounded-full" style={{ background: SEGMENT_COLORS[index % SEGMENT_COLORS.length] }} />
                               {segment.name}
                             </span>
                             <span className="tabular text-ink-3">{segment.percentRevenue}%</span>
@@ -263,10 +222,7 @@ export default function Customers() {
                           <div className="h-2 overflow-hidden rounded-full bg-surface-2">
                             <div
                               className="h-full rounded-full"
-                              style={{
-                                width: `${Math.max(segment.percentRevenue, 2)}%`,
-                                background: SEGMENT_COLORS[index % SEGMENT_COLORS.length],
-                              }}
+                              style={{ width: `${Math.max(segment.percentRevenue, 2)}%`, background: SEGMENT_COLORS[index % SEGMENT_COLORS.length] }}
                             />
                           </div>
                         </div>
@@ -281,10 +237,7 @@ export default function Customers() {
                     {segments
                       .filter((segment) => segment.count > 0)
                       .map((segment) => (
-                        <div
-                          key={segment.name}
-                          className="flex items-center justify-between gap-3 rounded-md border border-line p-3"
-                        >
+                        <div key={segment.name} className="flex items-center justify-between gap-3 rounded-md border border-line p-3">
                           <div className="min-w-0">
                             <p className="text-small font-medium text-ink">{segment.name}</p>
                             <p className="text-small text-ink-3">
@@ -294,16 +247,7 @@ export default function Customers() {
                           <Button
                             variant="secondary"
                             size="sm"
-                            onClick={() =>
-                              navigate('/planner', {
-                                state: {
-                                  prefill: {
-                                    segment: segment.name,
-                                    goal: segment.name === 'At-risk' ? 'retention' : 'sales',
-                                  },
-                                },
-                              })
-                            }
+                            onClick={() => navigate('/planner', { state: { prefill: { segment: segment.name, goal: segment.name === 'At-risk' ? 'retention' : 'sales' } } })}
                           >
                             Plan <ArrowRight size={14} />
                           </Button>
@@ -328,17 +272,8 @@ export default function Customers() {
                   <Field label="Search">
                     {(id) => (
                       <div className="relative">
-                        <Search
-                          size={16}
-                          className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3"
-                        />
-                        <Input
-                          id={id}
-                          value={search}
-                          onChange={(event) => setSearch(event.target.value)}
-                          placeholder="Name, phone or email"
-                          className="pl-9"
-                        />
+                        <Search size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
+                        <Input id={id} value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name, phone or email" className="pl-9" />
                       </div>
                     )}
                   </Field>
@@ -375,31 +310,19 @@ export default function Customers() {
                             <p className="text-ink-3">{customer.phone || customer.email || 'No contact'}</p>
                           </td>
                           <td className="py-2.5 pr-3">
-                            <Badge
-                              tone={
-                                customer.segmentTag === 'High-value'
-                                  ? 'accent'
-                                  : customer.segmentTag === 'At-risk'
-                                    ? 'warn'
-                                    : 'neutral'
-                              }
-                            >
+                            <Badge tone={customer.segmentTag === 'High-value' ? 'accent' : customer.segmentTag === 'At-risk' ? 'warn' : 'neutral'}>
                               {customer.segmentTag}
                             </Badge>
                           </td>
                           <td className="tabular py-2.5 pr-3 text-right text-ink">{customer.orderCount}</td>
                           <td className="tabular py-2.5 pr-3 text-right text-ink">{inr(customer.totalSpent)}</td>
-                          <td className="py-2.5 pr-3 text-ink-2">
-                            {dateLabel(customer.lastOrderAt, { day: 'numeric', month: 'short' })}
-                          </td>
+                          <td className="py-2.5 pr-3 text-ink-2">{dateLabel(customer.lastOrderAt, { day: 'numeric', month: 'short' })}</td>
                           <td className="py-2.5 capitalize text-ink-3">{customer.source}</td>
                         </tr>
                       ))}
                     </tbody>
                   </table>
-                  {!filtered.length && (
-                    <p className="py-6 text-center text-small text-ink-3">No customers match this filter.</p>
-                  )}
+                  {!filtered.length && <p className="py-6 text-center text-small text-ink-3">No customers match this filter.</p>}
                 </div>
               </Card>
             </>

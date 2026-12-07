@@ -10,8 +10,6 @@ export const db = new DatabaseSync(config.dbPath);
 db.exec(`
   PRAGMA journal_mode = WAL;
   PRAGMA foreign_keys = ON;
-  -- WAL + NORMAL keeps durability across app crashes while cutting fsync cost.
-  PRAGMA synchronous = NORMAL;
 
   CREATE TABLE IF NOT EXISTS users (
     id TEXT PRIMARY KEY,
@@ -74,7 +72,6 @@ db.exec(`
     updatedAt TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_campaigns_business ON campaigns(businessId);
-  CREATE INDEX IF NOT EXISTS idx_campaigns_business_status ON campaigns(businessId, status);
 
   CREATE TABLE IF NOT EXISTS customers (
     id TEXT PRIMARY KEY,
@@ -90,8 +87,6 @@ db.exec(`
     updatedAt TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS idx_customers_business ON customers(businessId);
-  -- Segmentation sorts by spend, so let SQLite walk an index instead of the table.
-  CREATE INDEX IF NOT EXISTS idx_customers_business_spend ON customers(businessId, totalSpent DESC);
 
   CREATE TABLE IF NOT EXISTS metrics (
     id TEXT PRIMARY KEY,
@@ -109,8 +104,6 @@ db.exec(`
   );
   CREATE INDEX IF NOT EXISTS idx_metrics_business ON metrics(businessId);
   CREATE INDEX IF NOT EXISTS idx_metrics_campaign ON metrics(campaignId);
-  -- Composite index for the date-window aggregates behind /api/analytics.
-  CREATE INDEX IF NOT EXISTS idx_metrics_business_date ON metrics(businessId, date);
 
   CREATE TABLE IF NOT EXISTS reports (
     id TEXT PRIMARY KEY,

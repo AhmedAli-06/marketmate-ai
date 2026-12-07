@@ -77,9 +77,7 @@ async function askJson(prompt, validate) {
   } catch {
     // One retry below.
   }
-  const second = await callGemini(
-    `${prompt}\n\nYour previous reply was not valid JSON. Return ONLY the complete JSON object with no markdown or commentary.`
-  );
+  const second = await callGemini(`${prompt}\n\nYour previous reply was not valid JSON. Return ONLY the complete JSON object with no markdown or commentary.`);
   const parsed = safeParse(second);
   if (!validate(parsed)) throw new Error('Gemini returned an incomplete response');
   return parsed;
@@ -143,9 +141,8 @@ function metricsSummary(rows) {
 export async function suggestImprovements({ campaign, rows }) {
   const metrics = metricsSummary(rows);
   try {
-    const result = await askJson(
-      improvementsPrompt({ campaign, metrics }),
-      (value) => Boolean(value?.summary) && Array.isArray(value?.insights) && Array.isArray(value?.actions)
+    const result = await askJson(improvementsPrompt({ campaign, metrics }), (value) =>
+      Boolean(value?.summary) && Array.isArray(value?.insights) && Array.isArray(value?.actions)
     );
     return { ...result, source: 'ai' };
   } catch {
@@ -171,10 +168,7 @@ export async function generateOneMove(input) {
 
 export async function parseVoiceBrief(input) {
   try {
-    const result = await askJson(
-      voiceBriefPrompt(input),
-      (value) => Boolean(value?.goal) && Array.isArray(value?.productHints)
-    );
+    const result = await askJson(voiceBriefPrompt(input), (value) => Boolean(value?.goal) && Array.isArray(value?.productHints));
     return { ...result, source: 'ai' };
   } catch {
     return voiceBriefFallback(input);
@@ -183,9 +177,7 @@ export async function parseVoiceBrief(input) {
 
 export async function generateDigest(input) {
   try {
-    const result = await askJson(digestPrompt(input), (value) =>
-      Boolean(value?.headline && value?.worked && value?.flopped && value?.tryNext)
-    );
+    const result = await askJson(digestPrompt(input), (value) => Boolean(value?.headline && value?.worked && value?.flopped && value?.tryNext));
     return { ...result, source: 'ai' };
   } catch {
     return digestFallback(input);

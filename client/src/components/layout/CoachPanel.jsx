@@ -47,10 +47,7 @@ export default function CoachPanel() {
       setMessages((current) => [...current, { role: 'assistant', content: data.answer, source: data.source }]);
     } catch (error) {
       toast.error(error.message);
-      setMessages((current) => [
-        ...current,
-        { role: 'assistant', content: 'Could not reach the coach just now. Please try again.', source: 'fallback' },
-      ]);
+      setMessages((current) => [...current, { role: 'assistant', content: 'Could not reach the coach just now. Please try again.', source: 'fallback' }]);
     } finally {
       setLoading(false);
     }
@@ -95,9 +92,7 @@ export default function CoachPanel() {
                 <div>
                   <p className="font-mono text-micro font-medium uppercase tracking-wider text-ink-3">Campaign Coach</p>
                   <h2 className="mt-0.5 text-h2 font-semibold text-ink">Grounded assistant</h2>
-                  <p className="mt-0.5 text-small text-ink-2">
-                    Answers strictly from your business metrics and products.
-                  </p>
+                  <p className="mt-0.5 text-small text-ink-2">Answers strictly from your business metrics and products.</p>
                 </div>
                 <button
                   type="button"

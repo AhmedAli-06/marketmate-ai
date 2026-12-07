@@ -10,16 +10,9 @@ const businessSchema = z.object({
   city: z.string().trim().max(80).optional().default(''),
   tone: z.enum(['friendly', 'professional', 'playful', 'premium']).optional().default('friendly'),
   targetAudience: z.string().trim().max(400).optional().default(''),
-  platforms: z
-    .array(z.enum(['instagram', 'facebook', 'whatsapp', 'x']))
-    .optional()
-    .default(['instagram']),
+  platforms: z.array(z.enum(['instagram', 'facebook', 'whatsapp', 'x'])).optional().default(['instagram']),
   logoUrl: z.string().trim().optional().nullable(),
-  brandColor: z
-    .string()
-    .regex(/^#[0-9a-fA-F]{6}$/, 'Use a valid hex colour.')
-    .optional()
-    .default('#FF5A1F'),
+  brandColor: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a valid hex colour.').optional().default('#FF5A1F'),
   whatsappNumber: z.string().trim().max(20).optional().nullable(),
   monthlyBudget: z.coerce.number().min(0).optional().default(0),
   language: z.enum(['en', 'hi', 'kn', 'ur', 'hinglish']).optional().default('en'),

@@ -59,13 +59,7 @@ export default function Campaigns() {
     try {
       const updated = await campaignApi.update(campaign.id, { status });
       setCampaigns((current) => current.map((item) => (item.id === updated.id ? updated : item)));
-      toast.success(
-        status === 'completed'
-          ? 'Campaign marked completed.'
-          : status === 'active'
-            ? 'Campaign is live.'
-            : 'Campaign saved as draft.'
-      );
+      toast.success(status === 'completed' ? 'Campaign marked completed.' : status === 'active' ? 'Campaign is live.' : 'Campaign saved as draft.');
     } catch (requestError) {
       toast.error(requestError.message);
     } finally {
@@ -89,8 +83,7 @@ export default function Campaigns() {
   };
 
   const counts = FILTERS.reduce((acc, item) => {
-    acc[item.value] =
-      item.value === 'all' ? campaigns.length : campaigns.filter((campaign) => campaign.status === item.value).length;
+    acc[item.value] = item.value === 'all' ? campaigns.length : campaigns.filter((campaign) => campaign.status === item.value).length;
     return acc;
   }, {});
 
@@ -140,12 +133,7 @@ export default function Campaigns() {
       )}
 
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <Tabs
-          tabs={FILTERS.map((item) => ({ ...item, count: counts[item.value] }))}
-          value={filter}
-          onChange={setFilter}
-          className="flex-1"
-        />
+        <Tabs tabs={FILTERS.map((item) => ({ ...item, count: counts[item.value] }))} value={filter} onChange={setFilter} className="flex-1" />
         <div className="relative sm:w-60">
           <Search size={14} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-3" />
           <Input
@@ -200,9 +188,7 @@ export default function Campaigns() {
             return (
               <Card key={campaign.id} interactive className="flex flex-col">
                 <div className="flex items-start justify-between gap-2">
-                  <Badge dot tone={statusTone(campaign.status)}>
-                    {campaign.status}
-                  </Badge>
+                  <Badge dot tone={statusTone(campaign.status)}>{campaign.status}</Badge>
                   <Badge className="capitalize">{campaign.goal}</Badge>
                 </div>
                 <Link to={`/campaigns/${campaign.id}`} className="mt-3 block">
@@ -269,9 +255,7 @@ export default function Campaigns() {
           </>
         }
       >
-        <p className="text-body text-ink-2">
-          This cannot be undone. Improvement reports for this campaign will go too.
-        </p>
+        <p className="text-body text-ink-2">This cannot be undone. Improvement reports for this campaign will go too.</p>
       </Modal>
     </div>
   );

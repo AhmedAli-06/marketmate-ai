@@ -1,19 +1,9 @@
 import { Router } from 'express';
+import rateLimit from 'express-rate-limit';
 import { requireAuth } from '../middleware/auth.js';
-import { aiLimiter, authLimiter } from '../middleware/rate-limit.js';
 import { validate } from '../middleware/validate.js';
 import { registerSchema, loginSchema } from '../utils/schemas.js';
-import {
-  contentSchema,
-  campaignsSchema,
-  segmentsSchema,
-  offersSchema,
-  improvementsSchema,
-  oneMoveSchema,
-  voiceBriefSchema,
-  digestSchema,
-  coachSchema,
-} from '../utils/ai-schemas.js';
+import { contentSchema, campaignsSchema, segmentsSchema, offersSchema, improvementsSchema, oneMoveSchema, voiceBriefSchema, digestSchema, coachSchema } from '../utils/ai-schemas.js';
 import * as authController from '../controllers/auth.controller.js';
 import { businessSchema } from '../controllers/business.controller.js';
 import * as businessController from '../controllers/business.controller.js';
@@ -30,14 +20,20 @@ import * as pulseController from '../controllers/pulse.controller.js';
 import * as businessCaseController from '../controllers/business-case.controller.js';
 import * as aiController from '../controllers/ai.controller.js';
 
+const aiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 40,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { ok: false, error: 'Too many AI requests. Wait a minute and try again.' },
+});
+
 export function apiRoutes() {
   const router = Router();
 
-  router.get('/health', (req, res) =>
-    res.json({ ok: true, data: { status: 'healthy', time: new Date().toISOString() } })
-  );
-  router.post('/auth/register', authLimiter, validate(registerSchema), authController.register);
-  router.post('/auth/login', authLimiter, validate(loginSchema), authController.login);
+  router.get('/health', (req, res) => res.json({ ok: true, data: { status: 'healthy', time: new Date().toISOString() } }));
+  router.post('/auth/register', validate(registerSchema), authController.register);
+  router.post('/auth/login', validate(loginSchema), authController.login);
 
   // Everything below requires a valid JWT.
   router.use(requireAuth);

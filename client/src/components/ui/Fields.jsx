@@ -6,19 +6,8 @@ import clsx from 'clsx';
 const FIELD_BASE =
   'w-full rounded-sm border border-transparent bg-surface-2 px-3.5 py-2.5 text-body text-ink placeholder:text-ink-3 transition duration-150 hover:border-line focus:border-accent/60 focus:bg-surface focus:outline-none focus:ring-4 focus:ring-accent-soft';
 
-/**
- * Label + control + message wrapper.
- * Children receive `(id, ariaProps)` so the control wires itself to the label,
- * the hint and the error message for screen readers.
- */
 export function Field({ label, helper, error, children, className }) {
   const id = useId();
-  const messageId = `${id}-message`;
-  const describedBy = error || helper ? messageId : undefined;
-  const ariaProps = {
-    'aria-describedby': describedBy,
-    'aria-invalid': error ? true : undefined,
-  };
   return (
     <div className={clsx('space-y-1.5', className)}>
       {label && (
@@ -26,17 +15,13 @@ export function Field({ label, helper, error, children, className }) {
           {label}
         </label>
       )}
-      {typeof children === 'function' ? children(id, ariaProps) : children}
+      {typeof children === 'function' ? children(id) : children}
       {error ? (
-        <p id={messageId} className="text-small text-bad" role="alert">
+        <p className="text-small text-bad" role="alert">
           {error}
         </p>
       ) : (
-        helper && (
-          <p id={messageId} className="text-small text-ink-3">
-            {helper}
-          </p>
-        )
+        helper && <p className="text-small text-ink-3">{helper}</p>
       )}
     </div>
   );
@@ -65,10 +50,7 @@ export function Segmented({ options, value, onChange, className, ariaLabel }) {
     <div
       role="group"
       aria-label={ariaLabel}
-      className={clsx(
-        'no-scrollbar flex gap-1 overflow-x-auto rounded-md border border-line/70 bg-surface-2 p-1',
-        className
-      )}
+      className={clsx('no-scrollbar flex gap-1 overflow-x-auto rounded-md border border-line/70 bg-surface-2 p-1', className)}
     >
       {normalized.map((option) => {
         const active = option.value === value;
@@ -110,9 +92,7 @@ export function Checkbox({ label, checked, onChange, description, disabled }) {
       htmlFor={id}
       className={clsx(
         'flex cursor-pointer items-start gap-3 rounded-md border p-3 transition-all duration-150',
-        checked
-          ? 'border-accent/45 bg-accent-soft/65 shadow-s1'
-          : 'border-line bg-surface hover:border-ink-3/40 hover:bg-surface-2/60',
+        checked ? 'border-accent/45 bg-accent-soft/65 shadow-s1' : 'border-line bg-surface hover:border-ink-3/40 hover:bg-surface-2/60',
         disabled && 'cursor-not-allowed opacity-60'
       )}
     >

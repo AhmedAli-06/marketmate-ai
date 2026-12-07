@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Download, Lightbulb, RefreshCw, Sparkles, TrendingDown, TrendingUp } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import PageHeader from '../components/ui/PageHeader.jsx';
+import Card from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
 import { AIBadge } from '../components/ui/Badge.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
@@ -85,7 +86,7 @@ export default function Digest() {
           description="MarketMate looks at the last seven days of campaigns and picks the best result, the weakest result, and one thing to try next."
           action={
             <Button onClick={generate}>
-              <Sparkles size={17} /> Generate this week&rsquo;s digest
+              <Sparkles size={17} /> Generate this week's digest
             </Button>
           }
         />
@@ -100,18 +101,11 @@ export default function Digest() {
             </Button>
           </div>
 
-          <div
-            ref={cardRef}
-            className="overflow-hidden rounded-lg border border-line border-t-2 border-t-accent bg-surface shadow-s1"
-          >
+          <div ref={cardRef} className="overflow-hidden rounded-lg border border-line border-t-2 border-t-accent bg-surface shadow-s1">
             <div className="flex items-center justify-between gap-3 border-b border-line bg-surface-2/60 px-5 py-4">
               <div>
-                <p className="font-mono text-micro font-medium uppercase tracking-wider text-accent-text">
-                  Weekly digest
-                </p>
-                <p className="mt-0.5 font-display text-h3 font-semibold text-ink">
-                  {business?.name || 'Your business'}
-                </p>
+                <p className="font-mono text-micro font-medium uppercase tracking-wider text-accent-text">Weekly digest</p>
+                <p className="mt-0.5 font-display text-h3 font-semibold text-ink">{business?.name || 'Your business'}</p>
               </div>
               <p className="font-mono text-micro text-ink-3">
                 {new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
@@ -159,8 +153,7 @@ export default function Digest() {
           </div>
 
           <p className="mt-3 text-center text-small text-ink-3">
-            {user?.name ? `${user.name.split(' ')[0]}, this card` : 'This card'} is generated from your last seven days
-            of metrics.
+            {user?.name ? `${user.name.split(' ')[0]}, this card` : 'This card'} is generated from your last seven days of metrics.
           </p>
         </div>
       )}

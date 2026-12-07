@@ -100,9 +100,7 @@ export default function Products() {
   const stats = useMemo(() => {
     const withMargin = products.map((p) => productMargin(p)).filter((m) => m != null);
     const avgMargin = withMargin.length ? Math.round(withMargin.reduce((a, b) => a + b, 0) / withMargin.length) : null;
-    const avgPrice = products.length
-      ? Math.round(products.reduce((a, p) => a + Number(p.price || 0), 0) / products.length)
-      : 0;
+    const avgPrice = products.length ? Math.round(products.reduce((a, p) => a + Number(p.price || 0), 0) / products.length) : 0;
     const featured = products.filter((p) => p.isFeatured).length;
     return { total: products.length, featured, avgMargin, avgPrice };
   }, [products]);
@@ -232,9 +230,7 @@ export default function Products() {
             <Card className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Catalog items</p>
               <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">{stats.total}</p>
-              <p className="mt-1 text-small text-ink-3">
-                {categories.length || 1} categor{categories.length === 1 ? 'y' : 'ies'}
-              </p>
+              <p className="mt-1 text-small text-ink-3">{categories.length || 1} categor{categories.length === 1 ? 'y' : 'ies'}</p>
             </Card>
             <Card className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Featured</p>
@@ -243,9 +239,7 @@ export default function Products() {
             </Card>
             <Card className="p-4">
               <p className="font-mono text-micro uppercase tracking-[0.06em] text-ink-3">Average price</p>
-              <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">
-                {inr(stats.avgPrice)}
-              </p>
+              <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">{inr(stats.avgPrice)}</p>
               <p className="mt-1 text-small text-ink-3">across menu</p>
             </Card>
             <Card className="p-4">
@@ -253,9 +247,7 @@ export default function Products() {
               <p className="tabular mt-1.5 font-display text-display-sm font-semibold text-ink">
                 {stats.avgMargin != null ? `${stats.avgMargin}%` : '—'}
               </p>
-              <p className="mt-1 text-small text-ink-3">
-                {stats.avgMargin != null ? '10% minimum floor' : 'add cost to track'}
-              </p>
+              <p className="mt-1 text-small text-ink-3">{stats.avgMargin != null ? '10% minimum floor' : 'add cost to track'}</p>
             </Card>
           </div>
 
@@ -289,13 +281,7 @@ export default function Products() {
               title="No matching products"
               description="Try clearing your search or switching category tabs."
               action={
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    setTab('all');
-                    setSearch('');
-                  }}
-                >
+                <Button variant="secondary" onClick={() => { setTab('all'); setSearch(''); }}>
                   Reset filters
                 </Button>
               }
@@ -355,9 +341,7 @@ export default function Products() {
                       <div className="mt-4 grid grid-cols-3 gap-2 rounded-sm border border-line bg-surface-2/50 p-2.5">
                         <div>
                           <p className="font-mono text-[10px] uppercase text-ink-3">Price</p>
-                          <p className="tabular mt-0.5 font-display text-body font-semibold text-ink">
-                            {inr(product.price)}
-                          </p>
+                          <p className="tabular mt-0.5 font-display text-body font-semibold text-ink">{inr(product.price)}</p>
                         </div>
                         <div>
                           <p className="font-mono text-[10px] uppercase text-ink-3">Cost</p>
@@ -367,9 +351,7 @@ export default function Products() {
                         </div>
                         <div>
                           <p className="font-mono text-[10px] uppercase text-ink-3">Margin</p>
-                          <p
-                            className={`tabular mt-0.5 font-mono text-small font-semibold ${margin == null ? 'text-ink-3' : margin < 20 ? 'text-warn' : 'text-good'}`}
-                          >
+                          <p className={`tabular mt-0.5 font-mono text-small font-semibold ${margin == null ? 'text-ink-3' : margin < 20 ? 'text-warn' : 'text-good'}`}>
                             {margin != null ? `${margin}%` : '—'}
                           </p>
                         </div>
@@ -450,12 +432,7 @@ export default function Products() {
                             <div className="flex items-center gap-3">
                               <div className="h-11 w-11 shrink-0 overflow-hidden rounded-md border border-line bg-surface-2">
                                 {productImage(product) ? (
-                                  <img
-                                    src={productImage(product)}
-                                    alt={product.name}
-                                    loading="lazy"
-                                    className="h-full w-full object-cover"
-                                  />
+                                  <img src={productImage(product)} alt={product.name} loading="lazy" className="h-full w-full object-cover" />
                                 ) : (
                                   <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-accent-soft to-surface-2">
                                     <ImageIcon size={16} className="text-ink-3" aria-hidden="true" />
@@ -464,16 +441,12 @@ export default function Products() {
                               </div>
                               <div className="min-w-0">
                                 <p className="truncate font-medium text-ink">{product.name}</p>
-                                {product.description && (
-                                  <p className="line-clamp-1 max-w-xs text-micro text-ink-3">{product.description}</p>
-                                )}
+                                {product.description && <p className="line-clamp-1 max-w-xs text-micro text-ink-3">{product.description}</p>}
                               </div>
                             </div>
                           </td>
                           <td className="px-3 py-3 text-ink-2">{product.category || '—'}</td>
-                          <td className="tabular px-3 py-3 text-right font-mono font-medium text-ink">
-                            {inr(product.price)}
-                          </td>
+                          <td className="tabular px-3 py-3 text-right font-mono font-medium text-ink">{inr(product.price)}</td>
                           <td className="tabular px-3 py-3 text-right font-mono text-ink-2">
                             {product.cost != null ? inr(product.cost) : '—'}
                           </td>
@@ -483,13 +456,7 @@ export default function Products() {
                             </span>
                           </td>
                           <td className="px-3 py-3">
-                            {product.isFeatured ? (
-                              <Badge dot tone="accent">
-                                Featured
-                              </Badge>
-                            ) : (
-                              <Badge tone="neutral">Standard</Badge>
-                            )}
+                            {product.isFeatured ? <Badge dot tone="accent">Featured</Badge> : <Badge tone="neutral">Standard</Badge>}
                           </td>
                           <td className="px-4 py-3">
                             <div className="flex items-center justify-end gap-1">
@@ -553,50 +520,21 @@ export default function Products() {
       >
         <form id="product-form" onSubmit={save} className="space-y-4">
           <Field label="Product name">
-            {(id) => (
-              <Input
-                id={id}
-                required
-                value={form.name}
-                onChange={(event) => setForm({ ...form, name: event.target.value })}
-              />
-            )}
+            {(id) => <Input id={id} required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} />}
           </Field>
           <div className="grid grid-cols-2 gap-3">
             <Field label="Category">
-              {(id) => (
-                <Input
-                  id={id}
-                  value={form.category}
-                  onChange={(event) => setForm({ ...form, category: event.target.value })}
-                  placeholder="Drinks"
-                />
-              )}
+              {(id) => <Input id={id} value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} placeholder="Drinks" />}
             </Field>
             <Field label="Price (₹)">
               {(id) => (
-                <Input
-                  id={id}
-                  type="number"
-                  min="0"
-                  step="1"
-                  required
-                  value={form.price}
-                  onChange={(event) => setForm({ ...form, price: event.target.value })}
-                />
+                <Input id={id} type="number" min="0" step="1" required value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })} />
               )}
             </Field>
           </div>
           <Field label="Cost (₹)" helper="Leave blank if you do not track unit cost.">
             {(id) => (
-              <Input
-                id={id}
-                type="number"
-                min="0"
-                step="1"
-                value={form.cost}
-                onChange={(event) => setForm({ ...form, cost: event.target.value })}
-              />
+              <Input id={id} type="number" min="0" step="1" value={form.cost} onChange={(event) => setForm({ ...form, cost: event.target.value })} />
             )}
           </Field>
           <Field label="Description">
@@ -623,11 +561,7 @@ export default function Products() {
         open={Boolean(deleteTarget)}
         onClose={() => setDeleteTarget(null)}
         title="Delete product?"
-        subtitle={
-          deleteTarget
-            ? `${deleteTarget.name} will be removed from future suggestions. Existing campaigns stay intact.`
-            : ''
-        }
+        subtitle={deleteTarget ? `${deleteTarget.name} will be removed from future suggestions. Existing campaigns stay intact.` : ''}
         footer={
           <>
             <Button variant="ghost" onClick={() => setDeleteTarget(null)}>

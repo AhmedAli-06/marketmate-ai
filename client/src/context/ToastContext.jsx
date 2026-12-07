@@ -23,7 +23,7 @@ export function ToastProvider({ children }) {
 
   const push = useCallback(
     (message, type = 'success') => {
-      const id = globalThis.crypto?.randomUUID?.() || `toast-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const id = crypto.randomUUID();
       setToasts((current) => [...current, { id, message, type }]);
       timers.current[id] = setTimeout(() => dismiss(id), 4200);
     },
@@ -55,8 +55,7 @@ export function ToastProvider({ children }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -10, scale: 0.96 }}
                 transition={{ duration: 0.2, ease: [0.2, 0.7, 0.2, 1] }}
-                role={toast.type === 'error' ? 'alert' : 'status'}
-                aria-live={toast.type === 'error' ? 'assertive' : 'polite'}
+                role="status"
                 className={`pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-md border bg-surface/95 px-4 py-3 shadow-s2 backdrop-blur ${TONES[toast.type]}`}
               >
                 <Icon size={20} strokeWidth={1.85} className="mt-0.5 shrink-0" aria-hidden="true" />
