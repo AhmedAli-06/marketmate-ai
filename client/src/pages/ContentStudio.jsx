@@ -118,7 +118,7 @@ export default function ContentStudio() {
 
   if (productsLoading) {
     return (
-      <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <CardSkeleton />
         <div className="grid gap-4">
           <CardSkeleton />
@@ -159,8 +159,8 @@ export default function ContentStudio() {
         description="Select products and channel to generate tailored captions in your brand voice and language."
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[340px_1fr]">
-        <Card className="lg:sticky lg:top-20">
+      <div className="grid items-start gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
+        <Card className="min-w-0 lg:sticky lg:top-20">
           <CardHeader title="Brief configuration" eyebrow="Parameters" />
           <form onSubmit={generate} className="space-y-4">
             <div>

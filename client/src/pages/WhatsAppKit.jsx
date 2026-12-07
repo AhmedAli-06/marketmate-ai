@@ -108,7 +108,7 @@ export default function WhatsAppKit() {
 
   if (loading) {
     return (
-      <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <CardSkeleton lines={6} />
         <CardSkeleton lines={4} />
       </div>
@@ -139,7 +139,7 @@ export default function WhatsAppKit() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[1.15fr_1fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <Card>
           <CardHeader eyebrow="Broadcast" title="Write the message" subtitle="Friendly, short, one clear next step." />
           <div className="grid gap-3 sm:grid-cols-2">

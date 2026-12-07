@@ -159,7 +159,7 @@ export default function PosterStudio() {
 
   if (loading) {
     return (
-      <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <CardSkeleton />
         <CardSkeleton lines={6} />
       </div>
@@ -205,7 +205,7 @@ export default function PosterStudio() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[360px_1fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
         <Card className="lg:sticky lg:top-20">
           <CardHeader eyebrow="Content" title="What goes on it" />
           <div className="space-y-4">

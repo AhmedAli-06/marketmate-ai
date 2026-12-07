@@ -138,6 +138,10 @@
 }
 
 @layer utilities {
+  /* Android/iOS gesture or home bar: keep fixed chrome above the system inset. */
+  .pb-safe {
+    padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }

@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom';
 
 export default function Logo({ compact = false, inverted = false }) {
   return (
-    <Link to="/dashboard" className="group inline-flex items-center gap-2.5" aria-label="MarketMate AI home">
+    <Link
+      to="/dashboard"
+      className="group inline-flex min-h-[36px] items-center gap-2.5 rounded-sm"
+      aria-label="MarketMate AI home"
+    >
       <span
         className={`flex h-7 w-7 items-center justify-center rounded-[7px] transition-transform duration-150 group-hover:scale-105 ${
           inverted ? 'bg-white text-[#0B0B0D]' : 'bg-ink text-paper'

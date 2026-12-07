@@ -15,7 +15,9 @@ export default function Timeline({ events = [], onPlan, className = '' }) {
     return <p className="text-small text-ink-3">No occasions in this window. Try a 90-day view.</p>;
   }
   return (
-    <div className={clsx('no-scrollbar flex gap-2.5 overflow-x-auto pb-1', className)}>
+    <div
+      className={clsx('no-scrollbar flex w-full min-w-0 gap-2.5 overflow-x-auto overscroll-x-contain pb-1', className)}
+    >
       {events.map((event) => {
         const soon = event.daysAway <= 7;
         const { day, month } = dateParts(event.date);
@@ -24,7 +26,7 @@ export default function Timeline({ events = [], onPlan, className = '' }) {
             key={event.id}
             type="button"
             onClick={() => onPlan?.(event)}
-            className="group flex min-w-[205px] max-w-[230px] flex-1 flex-col justify-between rounded-md border border-line bg-surface p-3.5 text-left transition-colors duration-150 hover:border-ink-3/50 hover:bg-surface-2/40"
+            className="group flex min-w-[205px] max-w-[230px] flex-1 basis-[205px] flex-col justify-between rounded-md border border-line bg-surface p-3.5 text-left transition-colors duration-150 hover:border-ink-3/50 hover:bg-surface-2/40"
             aria-label={`Plan a campaign for ${event.name} on ${event.date}`}
           >
             <div className="flex items-start justify-between gap-3">

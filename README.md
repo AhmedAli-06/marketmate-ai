@@ -60,7 +60,7 @@ Without a key every AI feature returns a labelled deterministic fallback, so the
 
 | Gate | Status |
 |---|---|
-| Tests | ![tests](https://img.shields.io/badge/tests-248%20passing-brightgreen) `npm test` |
+| Tests | ![tests](https://img.shields.io/badge/tests-251%20passing-brightgreen) `npm test` |
 | Coverage | ![coverage](https://img.shields.io/badge/coverage-96%25%20services%20%C2%B7%2095%25%20controllers-brightgreen) `npm run test:coverage` |
 | Lint | ![lint](https://img.shields.io/badge/eslint-0%20errors-brightgreen) `npm run lint` |
 | Formatting | ![format](https://img.shields.io/badge/prettier-clean-brightgreen) `npm run format:check` |

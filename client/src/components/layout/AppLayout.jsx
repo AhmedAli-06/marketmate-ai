@@ -177,11 +177,11 @@ export default function AppLayout() {
         )}
       >
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-surface/90 px-4 backdrop-blur-md sm:px-6">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="lg:hidden">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5 overflow-hidden">
+            <div className="shrink-0 lg:hidden">
               <Logo compact />
             </div>
-            <div className="flex min-w-0 items-center gap-2 text-small">
+            <div className="flex min-w-0 items-center gap-1.5 overflow-hidden text-small">
               <span className="truncate font-medium text-ink">{business?.name || 'Your business'}</span>
               <span className="text-ink-3">/</span>
               <span className="truncate text-ink-2">{currentTitle}</span>
@@ -193,7 +193,7 @@ export default function AppLayout() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Button size="sm" onClick={() => navigate('/planner')} className="hidden sm:inline-flex">
               <Plus size={15} /> New campaign
             </Button>
@@ -238,15 +238,15 @@ export default function AppLayout() {
       </div>
 
       <nav
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur-md lg:hidden"
+        className="pb-safe fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface/95 backdrop-blur-md lg:hidden"
         aria-label="Mobile navigation"
       >
-        <div className="grid grid-cols-5 items-end px-2 pb-2 pt-1">
+        <div className="grid grid-cols-5 items-end px-1 pt-1">
           <NavLink
             to="/dashboard"
             className={({ isActive }) =>
               clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
+                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium leading-none',
                 isActive ? 'text-ink' : 'text-ink-3'
               )
             }
@@ -258,7 +258,7 @@ export default function AppLayout() {
             to="/products"
             className={({ isActive }) =>
               clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
+                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium leading-none',
                 isActive ? 'text-ink' : 'text-ink-3'
               )
             }
@@ -271,7 +271,7 @@ export default function AppLayout() {
               type="button"
               onClick={() => navigate('/planner')}
               aria-label="New campaign"
-              className="-mt-4 flex h-12 w-12 items-center justify-center rounded-full bg-accent text-accent-ink shadow-accent ring-4 ring-paper transition active:scale-95"
+              className="-mt-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-accent-ink shadow-accent ring-4 ring-paper transition active:scale-95"
             >
               <Plus size={20} strokeWidth={2.2} />
             </button>
@@ -280,7 +280,7 @@ export default function AppLayout() {
             to="/analytics"
             className={({ isActive }) =>
               clsx(
-                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium',
+                'flex min-h-[50px] flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium leading-none',
                 isActive ? 'text-ink' : 'text-ink-3'
               )
             }
@@ -291,7 +291,7 @@ export default function AppLayout() {
           <button
             type="button"
             onClick={() => setMoreOpen(true)}
-            className="flex min-h-[50px] flex-col items-center justify-center gap-0.5 text-[11px] font-medium text-ink-3"
+            className="flex min-h-[50px] flex-col items-center justify-center gap-0.5 px-0.5 text-[11px] font-medium leading-none text-ink-3"
             aria-label="Open more tools"
             aria-haspopup="dialog"
             aria-expanded={moreOpen}

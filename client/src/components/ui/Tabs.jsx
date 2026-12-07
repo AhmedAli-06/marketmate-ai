@@ -5,7 +5,13 @@ import clsx from 'clsx';
 export default function Tabs({ tabs, value, onChange, className }) {
   const tabsId = useId();
   return (
-    <div className={clsx('no-scrollbar flex gap-1 overflow-x-auto border-b border-line', className)} role="tablist">
+    <div
+      className={clsx(
+        'no-scrollbar flex w-full min-w-0 gap-1 overflow-x-auto overscroll-x-contain border-b border-line',
+        className
+      )}
+      role="tablist"
+    >
       {tabs.map((tab) => {
         const active = tab.value === value;
         return (

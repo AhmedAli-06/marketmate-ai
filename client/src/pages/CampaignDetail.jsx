@@ -294,8 +294,8 @@ export default function CampaignDetail() {
         </Card>
       </div>
 
-      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="space-y-4">
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div className="min-w-0 space-y-4">
           <Card>
             <CardHeader
               eyebrow="Performance"
@@ -312,7 +312,7 @@ export default function CampaignDetail() {
               }
             />
             {metrics.length ? (
-              <div className="overflow-x-auto">
+              <div className="min-w-0 overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-small">
                   <thead>
                     <tr className="border-b border-line text-micro uppercase text-ink-3">

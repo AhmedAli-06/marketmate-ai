@@ -1,6 +1,6 @@
 # Testing
 
-MarketMate AI ships with a real automated test suite: **248 tests across 27 files**, run by
+MarketMate AI ships with a real automated test suite: **251 tests across 27 files**, run by
 [Vitest](https://vitest.dev) with two projects (Node for the API, jsdom for the UI), plus
 [Supertest](https://github.com/ladjs/supertest) for HTTP-level integration tests and
 [Testing Library](https://testing-library.com) + [jest-axe](https://github.com/nickcolley/jest-axe)

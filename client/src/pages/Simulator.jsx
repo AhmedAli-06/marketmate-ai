@@ -64,7 +64,7 @@ export default function Simulator() {
 
   if (loading) {
     return (
-      <div className="grid gap-4 lg:grid-cols-[340px_1fr]">
+      <div className="grid gap-4 lg:grid-cols-[340px_minmax(0,1fr)]">
         <CardSkeleton />
         <CardSkeleton lines={6} />
       </div>
@@ -118,7 +118,7 @@ export default function Simulator() {
         }
       />
 
-      <div className="grid items-start gap-4 lg:grid-cols-[360px_1fr]">
+      <div className="grid items-start gap-4 lg:grid-cols-[360px_minmax(0,1fr)]">
         <Card className="lg:sticky lg:top-20">
           <CardHeader eyebrow="Inputs" title="Build the offer" />
           <div className="space-y-5">
@@ -256,7 +256,7 @@ export default function Simulator() {
               subtitle={`Each additional order adds ${inr(math.offerMargin)} of margin. The dashed line is today's profit.`}
             />
             <div
-              className="h-[320px] w-full"
+              className="h-[320px] w-full min-w-0 overflow-hidden"
               role="img"
               aria-label="Area chart of projected profit as extra orders increase, with the break-even line marked"
             >

@@ -333,7 +333,7 @@ export default function Planner() {
         description="Five steps. Every choice is checked against your products and margins."
       />
 
-      <div className="no-scrollbar mb-6 flex items-center gap-1 overflow-x-auto pb-1">
+      <div className="no-scrollbar mb-6 flex w-full min-w-0 items-center gap-1 overflow-x-auto overscroll-x-contain pb-1">
         {STEPS.map((label, index) => {
           const number = index + 1;
           const active = number === step;
@@ -379,7 +379,7 @@ export default function Planner() {
         transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
       >
         {step === 1 && (
-          <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <Card>
               <CardHeader
                 eyebrow="Step 1"
@@ -834,7 +834,7 @@ export default function Planner() {
         )}
 
         {step === 5 && (
-          <div className="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
             <Card>
               <CardHeader
                 eyebrow="Step 5"
@@ -951,7 +951,8 @@ export default function Planner() {
         )}
       </motion.div>
 
-      <div className="sticky bottom-20 z-20 mt-5 flex items-center justify-between gap-3 rounded-lg border border-line bg-surface/95 p-3 shadow-s2 backdrop-blur lg:bottom-0">
+      {/* pr clears the floating coach button on phones so Next is always tappable. */}
+      <div className="sticky bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-20 mt-5 flex items-center justify-between gap-3 rounded-lg border border-line bg-surface/95 p-3 pr-[4.25rem] shadow-s2 backdrop-blur lg:bottom-0 lg:pr-3">
         <Button
           variant="ghost"
           onClick={() => setStep((current) => Math.max(1, current - 1))}

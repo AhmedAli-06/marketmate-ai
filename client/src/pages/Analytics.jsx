@@ -152,8 +152,9 @@ export default function Analytics() {
                   : 'No daily data in this window.'
               }
             />
+            {/* Recharts sizes from its parent; a min-w-0 parent stops the SVG widening the page on phones. */}
             <div
-              className="h-[280px] w-full"
+              className="h-[280px] w-full min-w-0 overflow-hidden"
               role="img"
               aria-label="Area chart of daily revenue and spend for the selected window"
             >
@@ -209,7 +210,7 @@ export default function Analytics() {
             </div>
           </Card>
 
-          <div className="grid gap-4 lg:grid-cols-[1fr_1.25fr]">
+          <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
             <Card>
               <CardHeader
                 eyebrow="Campaign comparison"
@@ -218,7 +219,7 @@ export default function Analytics() {
               />
               {comparison.length ? (
                 <div
-                  className="h-[230px] w-full"
+                  className="h-[230px] w-full min-w-0 overflow-hidden"
                   role="img"
                   aria-label="Bar chart comparing lifetime revenue against spend for each campaign"
                 >
@@ -257,12 +258,15 @@ export default function Analytics() {
                 title="The league table"
                 subtitle="Sorted by revenue. Open a campaign to see the full story."
                 action={
-                  <Link to="/campaigns" className="text-small font-medium text-accent-text hover:underline">
+                  <Link
+                    to="/campaigns"
+                    className="-my-1.5 inline-flex min-h-[32px] items-center px-1 text-small font-medium text-accent-text hover:underline"
+                  >
                     View all
                   </Link>
                 }
               />
-              <div className="overflow-x-auto">
+              <div className="min-w-0 overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-small">
                   <thead>
                     <tr className="border-b border-line text-micro uppercase text-ink-3">

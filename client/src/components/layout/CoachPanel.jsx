@@ -61,11 +61,12 @@ export default function CoachPanel() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-20 right-4 z-40 inline-flex h-10 items-center gap-2 rounded-md border border-line bg-ink px-3.5 text-small font-medium text-paper shadow-s2 transition hover:opacity-90 active:scale-[0.98] lg:bottom-5 lg:right-5"
+        className="fixed bottom-[calc(5.25rem+env(safe-area-inset-bottom))] right-4 z-40 inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-line bg-ink text-small font-medium text-paper shadow-s2 transition hover:opacity-90 active:scale-[0.98] lg:bottom-5 lg:right-5 lg:h-10 lg:w-auto lg:rounded-md lg:px-3.5"
         aria-label="Open Campaign Coach"
       >
-        <MessageSquare size={15} strokeWidth={1.9} />
-        <span>Ask Coach</span>
+        <MessageSquare size={16} strokeWidth={1.9} className="lg:hidden" aria-hidden="true" />
+        <MessageSquare size={15} strokeWidth={1.9} className="hidden lg:block" aria-hidden="true" />
+        <span className="hidden lg:inline">Ask Coach</span>
       </button>
 
       <AnimatePresence>
@@ -89,7 +90,7 @@ export default function CoachPanel() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 380, damping: 38 }}
-              className="relative flex h-full w-full max-w-[420px] flex-col border-l border-line bg-surface shadow-s2"
+              className="relative flex h-[100dvh] w-full max-w-[420px] flex-col border-l border-line bg-surface shadow-s2"
             >
               <header className="flex items-start justify-between border-b border-line p-4 sm:p-5">
                 <div>

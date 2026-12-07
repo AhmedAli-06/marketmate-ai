@@ -66,7 +66,7 @@ export function Segmented({ options, value, onChange, className, ariaLabel }) {
       role="group"
       aria-label={ariaLabel}
       className={clsx(
-        'no-scrollbar flex gap-1 overflow-x-auto rounded-md border border-line/70 bg-surface-2 p-1',
+        'no-scrollbar flex w-full min-w-0 gap-1 overflow-x-auto overscroll-x-contain rounded-md border border-line/70 bg-surface-2 p-1',
         className
       )}
     >

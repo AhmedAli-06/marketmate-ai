@@ -202,16 +202,16 @@ export default function Customers() {
                 ))}
               </div>
 
-              <div className="grid gap-4 lg:grid-cols-[1.1fr_1fr]">
+              <div className="grid gap-4 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
                 <Card>
                   <CardHeader
                     eyebrow="Revenue mix"
                     title="Where the money comes from"
                     subtitle={`${inr(totalRevenue)} lifetime customer value across ${totalCustomers} people.`}
                   />
-                  <div className="grid items-center gap-4 sm:grid-cols-[220px_1fr]">
+                  <div className="grid items-center gap-4 sm:grid-cols-[220px_minmax(0,1fr)]">
                     <div
-                      className="relative mx-auto h-[210px] w-full max-w-[220px]"
+                      className="relative mx-auto h-[210px] w-full min-w-0 max-w-[220px]"
                       role="img"
                       aria-label="Donut chart of customers grouped by segment"
                     >
@@ -355,7 +355,7 @@ export default function Customers() {
                     )}
                   </Field>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="min-w-0 overflow-x-auto">
                   <table className="w-full min-w-[680px] text-left text-small">
                     <thead>
                       <tr className="border-b border-line text-micro uppercase text-ink-3">

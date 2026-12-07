@@ -120,7 +120,10 @@ Complete in order. Run and verify after every task. Tick here.
 - [x] **T20.3** Accessibility pass: skip link, focus-trapped Modal (Escape + focus return), assertive toasts, labelled charts, aria-invalid/aria-describedby, aria-pressed/expanded state.
   - *Accept:* axe assertions in every component test pass.
 - [x] **T20.4** Automated test suite: Vitest (server Node + client jsdom), Supertest integration, Testing Library + jest-axe, deterministic DB teardown, single-fork pool.
-  - *Accept:* `npm test` — 248 tests, 27 files, all green.
+  - *Accept:* `npm test` — 251 tests, 27 files, all green.
 - [x] **T20.5** Tooling: ESLint flat config (react, hooks, jsx-a11y), Prettier, .editorconfig, `npm run verify`, GitHub Actions CI.
   - *Accept:* `npm run lint` and `npm run format:check` exit 0; CI runs lint → tests → coverage → build.
 - [x] **T20.6** Docs: `docs/TESTING.md`, `docs/SECURITY.md`, `docs/PERFORMANCE.md`, README screenshots + quality table.
+- [x] **T20.7** Phone pass (360–430 px): no horizontal page scroll on any route, sticky footer actions reachable above the bottom nav, safe-area padding, 32 px+ tap targets.
+  - *Fix:* the dialog portal no longer depends on an exit animation (a cancelled exit used to leave the sheet stuck over the page); grid/flex children get `min-w-0` so charts and tables scroll inside their card instead of widening the page.
+  - *Accept:* measured `scrollWidth === clientWidth` on all 14 routes at 390 px; Tools sheet closes on X, on scrim and on module choice.

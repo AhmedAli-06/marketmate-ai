@@ -17,7 +17,8 @@ export default function Card({
   return (
     <Tag
       className={clsx(
-        'rounded-lg border p-4 sm:p-5',
+        // min-w-0 lets the card shrink inside grid/flex parents so wide content scrolls inside it.
+        'min-w-0 rounded-lg border p-4 sm:p-5',
         VARIANTS[variant] || VARIANTS.default,
         interactive && 'transition-colors duration-150 hover:border-ink-3/50',
         className

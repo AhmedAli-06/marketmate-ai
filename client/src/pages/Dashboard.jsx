@@ -222,7 +222,7 @@ export default function Dashboard() {
                 </Badge>
               </div>
               <div className="mt-5">
-                <ScoreRing total={growth.total} subs={growth.subs} />
+                <ScoreRing total={growth.total} subs={growth.subs} size={148} />
               </div>
             </div>
             <p className="mt-4 rounded-sm border border-line bg-surface-2/60 px-3 py-2 text-small text-ink-2">
@@ -428,13 +428,16 @@ export default function Dashboard() {
               eyebrow="Segments"
               title="Revenue distribution"
               action={
-                <Link to="/customers" className="text-small font-medium text-ink-2 hover:text-ink hover:underline">
+                <Link
+                  to="/customers"
+                  className="-my-1.5 inline-flex min-h-[32px] items-center px-1 text-small font-medium text-ink-2 hover:text-ink hover:underline"
+                >
                   Manage
                 </Link>
               }
             />
             <div
-              className="relative h-[160px]"
+              className="relative h-[160px] w-full min-w-0"
               role="img"
               aria-label="Donut chart of revenue share by customer segment"
             >
@@ -491,7 +494,7 @@ export default function Dashboard() {
 
         <motion.div {...fadeUp(8)} className="md:col-span-12">
           <Card>
-            <div className="grid gap-6 md:grid-cols-[1.6fr_1fr]">
+            <div className="grid gap-6 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
               <div>
                 <CardHeader eyebrow="History" title="Recent campaigns" className="mb-2" />
                 {recentCampaigns.length ? (

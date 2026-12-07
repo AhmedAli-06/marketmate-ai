@@ -428,7 +428,7 @@ export default function Products() {
             </div>
           ) : (
             <Card className="overflow-hidden p-0">
-              <div className="overflow-x-auto">
+              <div className="min-w-0 overflow-x-auto">
                 <table className="w-full min-w-[700px] text-left text-small">
                   <thead>
                     <tr className="border-b border-line bg-surface-2/60 font-mono text-micro uppercase text-ink-3">
@@ -496,13 +496,13 @@ export default function Products() {
                               <Link
                                 to="/content"
                                 state={{ prefill: { productIds: [product.id] } }}
-                                className="rounded-sm px-2 py-1 text-micro font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
+                                className="inline-flex min-h-[32px] items-center rounded-sm px-2 text-micro font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
                               >
                                 Copy
                               </Link>
                               <Link
                                 to={`/simulator?productId=${encodeURIComponent(product.id)}`}
-                                className="rounded-sm px-2 py-1 text-micro font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
+                                className="inline-flex min-h-[32px] items-center rounded-sm px-2 text-micro font-medium text-ink-2 hover:bg-surface-2 hover:text-ink"
                               >
                                 Offer
                               </Link>
@@ -510,7 +510,7 @@ export default function Products() {
                                 type="button"
                                 onClick={() => openEdit(product)}
                                 aria-label={`Edit ${product.name}`}
-                                className="flex h-7 w-7 items-center justify-center rounded-sm text-ink-3 hover:bg-surface-2 hover:text-ink"
+                                className="flex h-8 w-8 items-center justify-center rounded-sm text-ink-3 hover:bg-surface-2 hover:text-ink"
                               >
                                 <Pencil size={13} />
                               </button>
@@ -518,7 +518,7 @@ export default function Products() {
                                 type="button"
                                 onClick={() => setDeleteTarget(product)}
                                 aria-label={`Delete ${product.name}`}
-                                className="flex h-7 w-7 items-center justify-center rounded-sm text-ink-3 hover:bg-bad-soft hover:text-bad"
+                                className="flex h-8 w-8 items-center justify-center rounded-sm text-ink-3 hover:bg-bad-soft hover:text-bad"
                               >
                                 <Trash2 size={13} />
                               </button>

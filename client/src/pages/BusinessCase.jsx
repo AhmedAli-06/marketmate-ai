@@ -97,7 +97,7 @@ export default function BusinessCase() {
             subtitle="Start free, pay when the tool saves real hours."
             action={<Wallet size={20} className="text-accent" />}
           />
-          <div className="overflow-x-auto">
+          <div className="min-w-0 overflow-x-auto">
             <table className="w-full min-w-[560px] text-left text-small">
               <thead>
                 <tr className="border-b border-line text-micro uppercase text-ink-3">
@@ -120,7 +120,7 @@ export default function BusinessCase() {
           <p className="mt-3 text-small text-ink-3">{data.revenueNote}</p>
         </Card>
 
-        <div className="grid gap-4 lg:grid-cols-[1fr_1fr]">
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <Card>
             <CardHeader
               eyebrow="Benefits"
@@ -143,7 +143,7 @@ export default function BusinessCase() {
               title="Where it fits in the market"
               subtitle="Not a design tool. Not an agency. A decision desk."
             />
-            <div className="overflow-x-auto">
+            <div className="min-w-0 overflow-x-auto">
               <table className="w-full min-w-[520px] text-left text-small">
                 <thead>
                   <tr className="border-b border-line text-micro uppercase text-ink-3">
