@@ -60,12 +60,14 @@ export async function seedDemo() {
   const rand = rng(20261207);
 
   const user = users.insert({
+    id: 'demo-user',
     name: 'Demo Owner',
     email: 'demo@marketmate.ai',
     passwordHash: await bcrypt.hash('Demo@1234', 10),
   });
 
   const business = businesses.insert({
+    id: 'demo-business',
     userId: user.id,
     name: 'Brew & Bite Café',
     type: 'café',
@@ -88,11 +90,22 @@ export async function seedDemo() {
     ['Combo Meal', 'Combos', 'Paneer sandwich plus cold coffee at a student-friendly price.', 199, 100, true],
   ];
   const productRows = productSpecs.map(([name, category, description, price, cost, isFeatured]) =>
-    products.insert({ businessId: business.id, name, category, description, price, cost, isFeatured })
+    products.insert({
+      id: `demo-product-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+      businessId: business.id,
+      name,
+      category,
+      description,
+      price,
+      cost,
+      isFeatured,
+    })
   );
   const byName = Object.fromEntries(productRows.map((p) => [p.name, p]));
 
-  seedPeople(rand).forEach((person) => customers.insert({ businessId: business.id, ...person }));
+  seedPeople(rand).forEach((person, index) =>
+    customers.insert({ id: `demo-customer-${index}`, businessId: business.id, ...person })
+  );
 
   const completedStart = addDays(-35);
   const completedEnd = addDays(-18);
@@ -100,6 +113,7 @@ export async function seedDemo() {
   const activeEnd = addDays(7);
 
   const completed = campaigns.insert({
+    id: 'demo-campaign-monsoon',
     businessId: business.id,
     title: 'Monsoon Combo Push',
     goal: 'sales',
@@ -123,6 +137,7 @@ export async function seedDemo() {
   });
 
   const active = campaigns.insert({
+    id: 'demo-campaign-winter',
     businessId: business.id,
     title: 'Winter Study Break Combo',
     goal: 'footfall',
@@ -146,6 +161,7 @@ export async function seedDemo() {
   });
 
   campaigns.insert({
+    id: 'demo-campaign-christmas',
     businessId: business.id,
     title: 'Christmas Gifting Box',
     goal: 'sales',
