@@ -1,7 +1,7 @@
 {
   "buildCommand": "npm --prefix client run build",
   "outputDirectory": "client/dist",
-  "installCommand": "npm install && npm --prefix server install",
+  "installCommand": "npm install && npm --prefix server install && npm --prefix client install",
   "functions": {
     "api/[[...path]].js": {
       "maxDuration": 60,
