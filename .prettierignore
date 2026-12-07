@@ -1,0 +1,8 @@
+node_modules
+dist
+coverage
+.vercel
+server/data
+docs/screenshots
+package-lock.json
+*.md

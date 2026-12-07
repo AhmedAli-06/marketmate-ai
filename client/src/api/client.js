@@ -12,7 +12,11 @@ api.interceptors.response.use(
   (response) => response.data.data,
   (error) => {
     const status = error.response?.status;
-    const message = error.response?.data?.error || (error.code === 'ERR_NETWORK' ? 'Cannot reach the server. Is it running?' : 'Something went wrong. Please try again.');
+    const message =
+      error.response?.data?.error ||
+      (error.code === 'ERR_NETWORK'
+        ? 'Cannot reach the server. Is it running?'
+        : 'Something went wrong. Please try again.');
     const isAuthCall = error.config?.url?.includes('/auth/');
     if (status === 401 && !isAuthCall) {
       localStorage.removeItem('mm-token');

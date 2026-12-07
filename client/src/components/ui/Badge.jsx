@@ -27,7 +27,9 @@ export default function Badge({ tone = 'neutral', dot = false, className, childr
         className
       )}
     >
-      {dot && <span className={clsx('h-1.5 w-1.5 rounded-full', DOT_TONES[tone] || DOT_TONES.neutral)} aria-hidden="true" />}
+      {dot && (
+        <span className={clsx('h-1.5 w-1.5 rounded-full', DOT_TONES[tone] || DOT_TONES.neutral)} aria-hidden="true" />
+      )}
       {children}
     </span>
   );

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Download, Image as ImageIcon, ArrowRight } from 'lucide-react';
+import { Download, ArrowRight } from 'lucide-react';
 import { toPng } from 'html-to-image';
 import PageHeader from '../components/ui/PageHeader.jsx';
 import Card, { CardHeader } from '../components/ui/Card.jsx';
@@ -22,10 +22,42 @@ import {
 import { inr } from '../utils/format.js';
 
 const TEMPLATES = [
-  { id: 'signal', label: 'Signal', note: '1:1 post', ratio: 'aspect-square w-5', width: 320, height: 320, Component: PosterSignal },
-  { id: 'story', label: 'Story', note: '9:16 story', ratio: 'h-6 w-3.5', width: 280, height: 498, Component: PosterStory },
-  { id: 'portrait', label: 'Portrait', note: '4:5 feed', ratio: 'h-5 w-4', width: 320, height: 400, Component: PosterPortrait },
-  { id: 'status', label: 'Status', note: 'WhatsApp status', ratio: 'h-6 w-3.5', width: 280, height: 498, Component: PosterStatus },
+  {
+    id: 'signal',
+    label: 'Signal',
+    note: '1:1 post',
+    ratio: 'aspect-square w-5',
+    width: 320,
+    height: 320,
+    Component: PosterSignal,
+  },
+  {
+    id: 'story',
+    label: 'Story',
+    note: '9:16 story',
+    ratio: 'h-6 w-3.5',
+    width: 280,
+    height: 498,
+    Component: PosterStory,
+  },
+  {
+    id: 'portrait',
+    label: 'Portrait',
+    note: '4:5 feed',
+    ratio: 'h-5 w-4',
+    width: 320,
+    height: 400,
+    Component: PosterPortrait,
+  },
+  {
+    id: 'status',
+    label: 'Status',
+    note: 'WhatsApp status',
+    ratio: 'h-6 w-3.5',
+    width: 280,
+    height: 498,
+    Component: PosterStatus,
+  },
 ];
 
 const LOCALIZED = {
@@ -37,8 +69,20 @@ const LOCALIZED = {
 };
 
 const PRESETS = [
-  { label: 'Cold Coffee · 10% off', productName: 'Cold Coffee', templateId: 'signal', offer: '10% off this week', cta: 'Order on WhatsApp' },
-  { label: 'Brownie Sundae · Weekend treat', productName: 'Brownie Sundae', templateId: 'story', offer: 'Free extra scoop this weekend', cta: 'DM us to reserve' },
+  {
+    label: 'Cold Coffee · 10% off',
+    productName: 'Cold Coffee',
+    templateId: 'signal',
+    offer: '10% off this week',
+    cta: 'Order on WhatsApp',
+  },
+  {
+    label: 'Brownie Sundae · Weekend treat',
+    productName: 'Brownie Sundae',
+    templateId: 'story',
+    offer: 'Free extra scoop this weekend',
+    cta: 'DM us to reserve',
+  },
 ];
 
 export default function PosterStudio() {
@@ -64,7 +108,11 @@ export default function PosterStudio() {
       .listProducts()
       .then((rows) => {
         setProducts(rows);
-        setProductId((current) => (current && rows.some((product) => product.id === current) ? current : rows.find((product) => product.isFeatured)?.id || rows[0]?.id || ''));
+        setProductId((current) =>
+          current && rows.some((product) => product.id === current)
+            ? current
+            : rows.find((product) => product.isFeatured)?.id || rows[0]?.id || ''
+        );
       })
       .catch((requestError) => setError(requestError.message))
       .finally(() => setLoading(false));
@@ -119,7 +167,14 @@ export default function PosterStudio() {
   }
 
   if (error) {
-    return <EmptyState icon="chart" title="Could not load products" description={error} action={<Button onClick={() => window.location.reload()}>Try again</Button>} />;
+    return (
+      <EmptyState
+        icon="chart"
+        title="Could not load products"
+        description={error}
+        action={<Button onClick={() => window.location.reload()}>Try again</Button>}
+      />
+    );
   }
 
   if (!products.length) {
@@ -128,7 +183,11 @@ export default function PosterStudio() {
         icon="chart"
         title="Add a product first"
         description="Posters are built from a real product, price and offer. Add one and come back."
-        action={<Button as={Link} to="/products">Add a product</Button>}
+        action={
+          <Button as={Link} to="/products">
+            Add a product
+          </Button>
+        }
       />
     );
   }
@@ -173,7 +232,9 @@ export default function PosterStudio() {
               )}
             </Field>
             <Field label="Offer line" helper="Keep it short so it fits on the poster.">
-              {(id) => <Input id={id} value={offer} onChange={(event) => setOffer(event.target.value)} maxLength={70} />}
+              {(id) => (
+                <Input id={id} value={offer} onChange={(event) => setOffer(event.target.value)} maxLength={70} />
+              )}
             </Field>
             <Field label="Call to action">
               {(id) => <Input id={id} value={cta} onChange={(event) => setCta(event.target.value)} maxLength={60} />}
@@ -190,7 +251,9 @@ export default function PosterStudio() {
                       type="button"
                       onClick={() => setTemplateId(item.id)}
                       className={`flex min-h-[68px] items-center gap-3 rounded-md border p-2.5 text-left transition-all ${
-                        active ? 'border-accent bg-accent-soft/75 shadow-s1' : 'border-line bg-surface hover:border-ink-3/40 hover:bg-surface-2'
+                        active
+                          ? 'border-accent bg-accent-soft/75 shadow-s1'
+                          : 'border-line bg-surface hover:border-ink-3/40 hover:bg-surface-2'
                       }`}
                       aria-pressed={active}
                     >

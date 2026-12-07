@@ -17,7 +17,7 @@ import Button from '../components/ui/Button.jsx';
 import Badge, { AIBadge } from '../components/ui/Badge.jsx';
 import Modal from '../components/ui/Modal.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
-import { CardSkeleton, PageSkeleton } from '../components/ui/Skeleton.jsx';
+import { PageSkeleton } from '../components/ui/Skeleton.jsx';
 import { Field, Input, Select } from '../components/ui/Fields.jsx';
 import { useToast } from '../context/ToastContext.jsx';
 import * as campaignApi from '../api/campaigns.js';
@@ -41,7 +41,8 @@ const IMPACT_TONE = { high: 'bad', med: 'warn', low: 'neutral' };
 function totalsFor(rows) {
   const totals = rows.reduce(
     (acc, row) => {
-      for (const key of ['impressions', 'reach', 'clicks', 'conversions', 'revenue', 'spend']) acc[key] += Number(row[key]) || 0;
+      for (const key of ['impressions', 'reach', 'clicks', 'conversions', 'revenue', 'spend'])
+        acc[key] += Number(row[key]) || 0;
       return acc;
     },
     { impressions: 0, reach: 0, clicks: 0, conversions: 0, revenue: 0, spend: 0 }
@@ -195,12 +196,17 @@ export default function CampaignDetail() {
 
   const { campaign, metrics, reports } = data;
   const totals = totalsFor(metrics);
-  const productNames = products.filter((product) => campaign.productIds?.includes(product.id)).map((product) => product.name);
+  const productNames = products
+    .filter((product) => campaign.productIds?.includes(product.id))
+    .map((product) => product.name);
   const simulatorLink = `/simulator?productId=${campaign.productIds?.[0] || ''}&discount=${campaign.offer?.value || 0}`;
 
   return (
     <div>
-      <Link to="/campaigns" className="mb-4 inline-flex items-center gap-1.5 text-small font-medium text-ink-2 transition hover:text-ink">
+      <Link
+        to="/campaigns"
+        className="mb-4 inline-flex items-center gap-1.5 text-small font-medium text-ink-2 transition hover:text-ink"
+      >
         <ArrowLeft size={16} /> All campaigns
       </Link>
 
@@ -231,12 +237,22 @@ export default function CampaignDetail() {
         </span>
         <div className="ml-auto flex items-center gap-1">
           {campaign.status !== 'active' && (
-            <Button variant="ghost" size="sm" loading={busy} onClick={() => updateCampaign({ status: 'active' }, 'Campaign is live.')}>
+            <Button
+              variant="ghost"
+              size="sm"
+              loading={busy}
+              onClick={() => updateCampaign({ status: 'active' }, 'Campaign is live.')}
+            >
               <RotateCcw size={15} /> Set active
             </Button>
           )}
           {campaign.status !== 'completed' && (
-            <Button variant="ghost" size="sm" loading={busy} onClick={() => updateCampaign({ status: 'completed' }, 'Campaign marked completed.')}>
+            <Button
+              variant="ghost"
+              size="sm"
+              loading={busy}
+              onClick={() => updateCampaign({ status: 'completed' }, 'Campaign marked completed.')}
+            >
               <CheckCircle2 size={15} /> Mark completed
             </Button>
           )}
@@ -254,7 +270,9 @@ export default function CampaignDetail() {
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         <Card>
           <p className="text-micro font-medium uppercase text-ink-3">Reach</p>
-          <p className="tabular mt-1 font-display text-display-sm font-semibold text-ink">{totals.reach.toLocaleString('en-IN')}</p>
+          <p className="tabular mt-1 font-display text-display-sm font-semibold text-ink">
+            {totals.reach.toLocaleString('en-IN')}
+          </p>
           <p className="mt-1 text-small text-ink-3">{totals.impressions.toLocaleString('en-IN')} impressions</p>
         </Card>
         <Card>
@@ -282,7 +300,11 @@ export default function CampaignDetail() {
             <CardHeader
               eyebrow="Performance"
               title="Daily metrics"
-              subtitle={metrics.length ? `${metrics.length} days recorded. Add days as the campaign runs.` : 'No numbers yet. Add the first day below.'}
+              subtitle={
+                metrics.length
+                  ? `${metrics.length} days recorded. Add days as the campaign runs.`
+                  : 'No numbers yet. Add the first day below.'
+              }
               action={
                 <Button variant="secondary" size="sm" onClick={() => setMetricOpen(true)}>
                   <Plus size={15} /> Add metrics
@@ -305,8 +327,12 @@ export default function CampaignDetail() {
                   <tbody className="divide-y divide-line">
                     {[...metrics].reverse().map((row) => (
                       <tr key={row.id}>
-                        <td className="py-2 pr-3 text-ink-2">{dateLabel(row.date, { day: 'numeric', month: 'short' })}</td>
-                        <td className="tabular py-2 pr-3 text-right text-ink">{row.impressions.toLocaleString('en-IN')}</td>
+                        <td className="py-2 pr-3 text-ink-2">
+                          {dateLabel(row.date, { day: 'numeric', month: 'short' })}
+                        </td>
+                        <td className="tabular py-2 pr-3 text-right text-ink">
+                          {row.impressions.toLocaleString('en-IN')}
+                        </td>
                         <td className="tabular py-2 pr-3 text-right text-ink">{row.clicks.toLocaleString('en-IN')}</td>
                         <td className="tabular py-2 pr-3 text-right text-ink">{row.conversions}</td>
                         <td className="tabular py-2 pr-3 text-right text-ink">{inr(row.revenue)}</td>
@@ -321,7 +347,11 @@ export default function CampaignDetail() {
                 className="border-0 bg-transparent py-6"
                 title="No metrics yet"
                 description="Add impressions, clicks and revenue from your ads or posts so MarketMate can analyze what worked."
-                action={<Button size="sm" onClick={() => setMetricOpen(true)}><Plus size={15} /> Add first day</Button>}
+                action={
+                  <Button size="sm" onClick={() => setMetricOpen(true)}>
+                    <Plus size={15} /> Add first day
+                  </Button>
+                }
               />
             )}
           </Card>
@@ -333,7 +363,9 @@ export default function CampaignDetail() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="accent">{campaign.offer.type}</Badge>
                   {campaign.offer.value != null && <Badge tone="info">{campaign.offer.value}%</Badge>}
-                  <span className="text-small font-medium text-ink">{campaign.offer.description || 'Offer attached'}</span>
+                  <span className="text-small font-medium text-ink">
+                    {campaign.offer.description || 'Offer attached'}
+                  </span>
                 </div>
                 <div className="mt-3 flex flex-wrap items-center gap-2">
                   <Button as={Link} to={simulatorLink} variant="ghost" size="sm">
@@ -362,13 +394,17 @@ export default function CampaignDetail() {
                       {post.platform}
                     </Badge>
                     <p className="mt-2 whitespace-pre-wrap text-body text-ink">{post.caption}</p>
-                    {post.hashtags?.length > 0 && <p className="mt-1 text-small text-info">{post.hashtags.join(' ')}</p>}
+                    {post.hashtags?.length > 0 && (
+                      <p className="mt-1 text-small text-info">{post.hashtags.join(' ')}</p>
+                    )}
                     {post.cta && <p className="mt-1 text-small text-ink-3">CTA: {post.cta}</p>}
                   </div>
                 ))}
               </div>
             ) : (
-              <p className="text-small text-ink-3">No content attached. Generate content from the planner and save it here.</p>
+              <p className="text-small text-ink-3">
+                No content attached. Generate content from the planner and save it here.
+              </p>
             )}
           </Card>
         </div>
@@ -411,8 +447,8 @@ export default function CampaignDetail() {
           ) : (
             <div>
               <p className="text-small text-ink-2">
-                MarketMate compares this campaign with local benchmarks. It points at the lowest click-through and conversion
-                numbers, then suggests fixes you can do this week.
+                MarketMate compares this campaign with local benchmarks. It points at the lowest click-through and
+                conversion numbers, then suggests fixes you can do this week.
               </p>
               <Button className="mt-4 w-full" onClick={analyze} loading={analyzing}>
                 <Sparkles size={17} /> Analyze this campaign
@@ -441,12 +477,23 @@ export default function CampaignDetail() {
         {editForm && (
           <form id="campaign-edit-form" onSubmit={saveEdit} className="space-y-4">
             <Field label="Campaign title">
-              {(fieldId) => <Input id={fieldId} required value={editForm.title} onChange={(event) => setEditForm({ ...editForm, title: event.target.value })} />}
+              {(fieldId) => (
+                <Input
+                  id={fieldId}
+                  required
+                  value={editForm.title}
+                  onChange={(event) => setEditForm({ ...editForm, title: event.target.value })}
+                />
+              )}
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Goal">
                 {(fieldId) => (
-                  <Select id={fieldId} value={editForm.goal} onChange={(event) => setEditForm({ ...editForm, goal: event.target.value })}>
+                  <Select
+                    id={fieldId}
+                    value={editForm.goal}
+                    onChange={(event) => setEditForm({ ...editForm, goal: event.target.value })}
+                  >
                     {['awareness', 'sales', 'footfall', 'retention'].map((goal) => (
                       <option key={goal} value={goal}>
                         {goal}
@@ -456,23 +503,55 @@ export default function CampaignDetail() {
                 )}
               </Field>
               <Field label="Budget (₹)">
-                {(fieldId) => <Input id={fieldId} type="number" min="0" value={editForm.budget} onChange={(event) => setEditForm({ ...editForm, budget: event.target.value })} />}
+                {(fieldId) => (
+                  <Input
+                    id={fieldId}
+                    type="number"
+                    min="0"
+                    value={editForm.budget}
+                    onChange={(event) => setEditForm({ ...editForm, budget: event.target.value })}
+                  />
+                )}
               </Field>
             </div>
             <Field label="Audience">
-              {(fieldId) => <Input id={fieldId} value={editForm.segment} onChange={(event) => setEditForm({ ...editForm, segment: event.target.value })} />}
+              {(fieldId) => (
+                <Input
+                  id={fieldId}
+                  value={editForm.segment}
+                  onChange={(event) => setEditForm({ ...editForm, segment: event.target.value })}
+                />
+              )}
             </Field>
             <div className="grid grid-cols-2 gap-3">
               <Field label="Start date">
-                {(fieldId) => <Input id={fieldId} type="date" value={editForm.startDate} onChange={(event) => setEditForm({ ...editForm, startDate: event.target.value })} />}
+                {(fieldId) => (
+                  <Input
+                    id={fieldId}
+                    type="date"
+                    value={editForm.startDate}
+                    onChange={(event) => setEditForm({ ...editForm, startDate: event.target.value })}
+                  />
+                )}
               </Field>
               <Field label="End date">
-                {(fieldId) => <Input id={fieldId} type="date" value={editForm.endDate} onChange={(event) => setEditForm({ ...editForm, endDate: event.target.value })} />}
+                {(fieldId) => (
+                  <Input
+                    id={fieldId}
+                    type="date"
+                    value={editForm.endDate}
+                    onChange={(event) => setEditForm({ ...editForm, endDate: event.target.value })}
+                  />
+                )}
               </Field>
             </div>
             <Field label="Status">
               {(fieldId) => (
-                <Select id={fieldId} value={editForm.status} onChange={(event) => setEditForm({ ...editForm, status: event.target.value })}>
+                <Select
+                  id={fieldId}
+                  value={editForm.status}
+                  onChange={(event) => setEditForm({ ...editForm, status: event.target.value })}
+                >
                   <option value="draft">Draft</option>
                   <option value="active">Active</option>
                   <option value="completed">Completed</option>
@@ -501,7 +580,15 @@ export default function CampaignDetail() {
       >
         <form id="metric-form" onSubmit={addMetric} className="space-y-4">
           <Field label="Date">
-            {(fieldId) => <Input id={fieldId} type="date" required value={metricForm.date} onChange={(event) => setMetricForm({ ...metricForm, date: event.target.value })} />}
+            {(fieldId) => (
+              <Input
+                id={fieldId}
+                type="date"
+                required
+                value={metricForm.date}
+                onChange={(event) => setMetricForm({ ...metricForm, date: event.target.value })}
+              />
+            )}
           </Field>
           <div className="grid grid-cols-2 gap-3">
             {[

@@ -27,9 +27,23 @@ const ILLUSTRATIONS = {
 
 export default function EmptyState({ title, description, action, icon = 'spark', className }) {
   return (
-    <div className={clsx('flex flex-col items-center rounded-lg border border-dashed border-line bg-surface/70 px-6 py-12 text-center', className)}>
+    <div
+      className={clsx(
+        'flex flex-col items-center rounded-lg border border-dashed border-line bg-surface/70 px-6 py-12 text-center',
+        className
+      )}
+    >
       <div className="mb-4 flex h-24 w-28 items-center justify-center rounded-full bg-surface-2/80">
-        <svg viewBox="0 0 120 96" className="h-20 w-24 text-ink-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 120 96"
+          className="h-20 w-24 text-ink-3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           {ILLUSTRATIONS[icon] || ILLUSTRATIONS.spark}
         </svg>
       </div>

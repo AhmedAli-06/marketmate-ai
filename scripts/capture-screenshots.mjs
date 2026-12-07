@@ -12,24 +12,30 @@ const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const profile = path.join(tmpdir(), `mm-shots-${Date.now()}`);
 await mkdir(OUT, { recursive: true });
 
-const chrome = spawn(CHROME, [
-  '--headless=new',
-  `--remote-debugging-port=${PORT}`,
-  '--remote-allow-origins=*',
-  `--user-data-dir=${profile}`,
-  '--no-first-run',
-  '--disable-extensions',
-  '--hide-scrollbars',
-  '--window-size=1440,1000',
-  'about:blank',
-], { stdio: 'ignore' });
+const chrome = spawn(
+  CHROME,
+  [
+    '--headless=new',
+    `--remote-debugging-port=${PORT}`,
+    '--remote-allow-origins=*',
+    `--user-data-dir=${profile}`,
+    '--no-first-run',
+    '--disable-extensions',
+    '--hide-scrollbars',
+    '--window-size=1440,1000',
+    'about:blank',
+  ],
+  { stdio: 'ignore' }
+);
 
 async function version() {
   for (let i = 0; i < 60; i++) {
     try {
       const res = await fetch(`http://127.0.0.1:${PORT}/json/version`);
       if (res.ok) return res.json();
-    } catch {}
+    } catch {
+      // Chrome is still booting; retry until the budget runs out.
+    }
     await sleep(250);
   }
   throw new Error('Chrome did not start');
@@ -37,7 +43,10 @@ async function version() {
 
 const info = await version();
 const ws = new WebSocket(info.webSocketDebuggerUrl);
-await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+await new Promise((resolve, reject) => {
+  ws.onopen = resolve;
+  ws.onerror = reject;
+});
 
 let nextId = 0;
 const pending = new Map();
@@ -71,7 +80,10 @@ const call = (method, params) => send(method, params, sessionId);
 await call('Page.enable');
 await call('Runtime.enable');
 await call('Emulation.setDeviceMetricsOverride', {
-  width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false,
+  width: 1440,
+  height: 1000,
+  deviceScaleFactor: 1,
+  mobile: false,
 });
 
 async function navigate(url, wait = 3000) {

@@ -46,5 +46,9 @@ export const digestSchema = z.object({}).optional().default({});
 
 export const coachSchema = z.object({
   question: z.string().trim().min(2, 'Ask a question.').max(500),
-  history: z.array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() })).max(10).optional().default([]),
+  history: z
+    .array(z.object({ role: z.enum(['user', 'assistant']), content: z.string() }))
+    .max(10)
+    .optional()
+    .default([]),
 });

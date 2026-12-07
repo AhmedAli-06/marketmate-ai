@@ -1,6 +1,6 @@
 import { asyncHandler } from '../utils/async-handler.js';
 import { HttpError, ok, created } from '../utils/http.js';
-import { businesses, products, campaigns, metrics, reports, customers } from '../models/index.js';
+import { products, campaigns, metrics, reports, customers } from '../models/index.js';
 import { requireBusiness, ownedOrThrow } from '../services/business.service.js';
 import { calculate } from '../services/analytics.service.js';
 import { tagCustomers, summarizeSegments } from '../services/segmentation.service.js';
@@ -110,7 +110,9 @@ export const voiceBrief = asyncHandler(async (req, res) => {
   });
   const hinted = result.productHints || [];
   const matchedProductIds = items
-    .filter((product) => hinted.some((hint) => product.name.toLowerCase().includes(String(hint).toLowerCase().split(' ')[0])))
+    .filter((product) =>
+      hinted.some((hint) => product.name.toLowerCase().includes(String(hint).toLowerCase().split(' ')[0]))
+    )
     .map((product) => product.id);
   ok(res, { ...result, matchedProductIds });
 });
