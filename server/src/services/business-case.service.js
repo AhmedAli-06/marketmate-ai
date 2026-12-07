@@ -1,0 +1,42 @@
+export const businessCase = {
+  tagline: 'Your marketing, one move a day.',
+  targetCustomers: [
+    'Home-based sellers and cloud kitchens with 1-10 staff',
+    'Cafés and small restaurants competing with chains',
+    'Local retail shops with steady walk-ins but thin marketing budgets',
+    'Salons and boutiques that rely on repeat customers',
+    'Tiffin and cloud-kitchen operators running on WhatsApp',
+  ],
+  revenueModel: [
+    { plan: 'Free', price: '₹0', includes: '1 business, 10 AI generations/month, basic analytics' },
+    { plan: 'Starter', price: '₹299/mo', includes: '100 generations, campaign planner, segments' },
+    { plan: 'Growth', price: '₹799/mo', includes: 'Unlimited generations, advanced analytics, improvement reports, 3 users' },
+    { plan: 'Add-ons', price: 'Pay per use', includes: 'Done-for-you content packs, festival campaign packs' },
+  ],
+  revenueNote: 'Also planned: referral commission from partner print and ad-credit vendors.',
+  benefits: [
+    'Replaces a ₹10,000-30,000/month agency with a plan under ₹800/month',
+    'Saves hours of content writing every week',
+    'Turns guesses into data-backed decisions',
+    'Checks every offer against real product margins',
+    'Built for non-technical owners, in their own language',
+  ],
+  competitors: [
+    { feature: 'Price', marketmate: 'Low', canva: 'Low-med', buffer: 'Med', agency: 'High' },
+    { feature: 'AI captions', marketmate: 'Yes', canva: 'Partial', buffer: 'Partial', agency: 'Manual' },
+    { feature: 'Campaign suggestions', marketmate: 'Yes', canva: 'No', buffer: 'No', agency: 'Yes' },
+    { feature: 'Customer segments', marketmate: 'Yes', canva: 'No', buffer: 'No', agency: 'Yes' },
+    { feature: 'Offer recommendations', marketmate: 'Yes', canva: 'No', buffer: 'No', agency: 'Yes' },
+    { feature: 'Built for small local biz', marketmate: 'Yes', canva: 'General', buffer: 'General', agency: 'Varies' },
+    { feature: 'Setup effort', marketmate: 'Minutes', canva: 'Minutes', buffer: 'Hours', agency: 'Weeks' },
+  ],
+  expansion: [
+    'Pilot with 20-50 local businesses in Bidar and nearby Karnataka towns',
+    'Add Kannada, Hindi, Urdu and Telugu across every workflow',
+    'Integrate Instagram/Meta Ads, WhatsApp Business API and Google Business Profile for real metrics',
+    'Connect POS/UPI data for automatic customers and sales',
+    'Ship vertical templates by business type',
+    'Launch an agency/white-label plan',
+    'Expand to other tier-2 and tier-3 cities',
+  ],
+};

@@ -18,7 +18,10 @@ MarketMate AI is a working prototype of a marketing assistant for small local bu
 
 ```bash
 npm run setup
+# macOS / Linux
 cp server/.env.example server/.env
+# Windows PowerShell
+Copy-Item server\.env.example server\.env
 npm run dev
 ```
 
@@ -26,14 +29,32 @@ Open http://localhost:5173. On first boot the server creates `server/data/market
 
 Demo login: **demo@marketmate.ai** / **Demo@1234**
 
+The seeded demo starts at a **Growth Score of 58** with three visible weak spots (ad CTR, conversion rate, campaign activity), an upcoming Local Pulse occasion, a pending One Move, 72 customers across five segments, and two ready poster examples.
+
 Optional — enable real Gemini output by putting a key in `server/.env`:
 
 ```
 GEMINI_API_KEY=your-key
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash
 ```
 
 Without a key every AI feature returns a labelled deterministic fallback, so the demo still runs.
+
+## Screenshots
+
+Add screenshots of the dashboard, Poster Studio and Analytics here before submitting the hackathon entry.
+
+## Demo script (5 min)
+
+1. **Growth Score** → login as demo. The dashboard opens on 58 / 100 and names the weakest area (Ad CTR, 0.97%).
+2. **One Move** → read today's move → **Do it** opens the right tool prefilled. Come back and **Mark done**.
+3. **Voice-to-Campaign** → Planner → speak or type “Diwali ke liye college students ko combo offer chahiye” → **Turn brief into a plan**.
+4. **Offer Simulator** → drag discount / extra customers / ad spend. Point at profit, break-even and the margin warning.
+5. **Poster Studio** → click a ready example (Cold Coffee or Brownie Sundae) → **Export PNG**. Show the QR points at the demo WhatsApp number.
+6. **Analytics** → switch 30 / 90 days → KPIs and charts → open *Monsoon Combo Push* → **Analyze & improve**.
+7. **Customers** → segments and revenue mix → **AI customer groups** → **Create campaign for this group**.
+8. **WhatsApp kit / Weekly digest** → generate a message and a shareable week card.
+9. **Business case** → pricing, benefits and competitor comparison.
 
 ## Scripts
 
@@ -45,17 +66,16 @@ Without a key every AI feature returns a labelled deterministic fallback, so the
 | `npm run build` | Build the client |
 | `npm start` | Start the API only |
 
-## Demo script (5 min)
+## Deploy on Vercel
 
-1. **Login** as demo → Growth Score + Today's One Move on the dashboard.
-2. **One Move** → Do it opens the right tool prefilled; mark Done to grow the streak.
-3. **Local Pulse** → pick an upcoming occasion → Plan a campaign.
-4. **Voice-to-Campaign** → speak or type a brief → planner autofills.
-5. **Planner** → pick an AI campaign → pick an offer (margin warning) → generate content → save.
-6. **Offer Simulator** → sliders show profit and break-even live.
-7. **Poster Studio** → pick a template → Export PNG.
-8. **Analytics** → KPIs, charts, per-campaign table → Analyze & improve.
-9. **Business** page → revenue model and competitor comparison.
+The repo ships with `vercel.json` and `api/[[...path]].js`, so the same Express API runs as a Vercel function and the Vite client is served statically.
+
+1. Import the repo at vercel.com/new (or run `vercel --prod`).
+2. Add `GEMINI_API_KEY` in Project → Settings → Environment Variables (optional; without it every AI feature uses labelled fallbacks).
+3. Add `JWT_SECRET` with a long random value for production.
+4. Deploy. The demo seeds itself on first request.
+
+> Vercel functions have a read-only filesystem apart from `/tmp`, so the demo database lives in `/tmp/marketmate.db` and reseeds on a cold start. That is fine for a hackathon demo; use a hosted database for persistent production data.
 
 ## Project layout
 
