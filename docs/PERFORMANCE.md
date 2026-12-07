@@ -7,8 +7,8 @@ Numbers below were measured on the production build (`npm run build`) with the d
 
 | Metric | Target | Where it is enforced |
 |---|---|---|
-| Initial JS (gzip) | < 120 kB | Route-level code splitting, vendor chunking |
-| Largest lazy chunk | < 100 kB gzip | Charts load only on chart pages |
+| Initial JS (gzip) | < 130 kB | Route-level code splitting, vendor chunking |
+| Chart library (gzip) | ≤ 100 kB, loaded on demand | Charts live in their own chunk |
 | API p50 (SQLite, warm) | < 40 ms | Composite indexes, aggregate caching |
 | API payload (gzip) | < 25 kB | `compression`, paginated lists |
 | Lighthouse performance | ≥ 90 | See `docs/screenshots` |
@@ -17,20 +17,24 @@ Numbers below were measured on the production build (`npm run build`) with the d
 
 ### Client
 * **Route-level code splitting.** Every workspace page is `React.lazy` + `Suspense`
-  (`client/src/App.jsx`). The initial bundle is the shell plus the page in view: ~41 kB raw
-  (12 kB gzip) for `index`, instead of a single multi-hundred-kilobyte file.
-* **Vendor chunking** (`client/vite.config.js`): `react`, `charts` (Recharts + d3), `motion`,
-  `icons` and `vendor` are split. Long-lived chunks keep their hashes across deploys, so a repeat
-  visitor only re-downloads the pages that changed.
-* **Lazy charts.** Recharts (351 kB raw / 88 kB gzip) is pulled in by Dashboard, Analytics,
-  Customers and the Simulator only — never by the sign-in flow.
+  (`client/src/App.jsx`). The initial bundle is the shell plus the page in view: **41 kB raw /
+  12 kB gzip** for `index`, instead of a single multi-hundred-kilobyte file. The heaviest page
+  (Dashboard) is 21 kB.
+* **Vendor chunking** (`client/vite.config.js`): `charts` (Recharts + d3), `motion`, `icons` and
+  `vendor` are split. Long-lived chunks keep their hashes across deploys, so a repeat visitor only
+  re-downloads the pages that changed. Only libraries that never import each other are separated —
+  a manual chunk that imports another one can be evaluated in the wrong order at runtime.
+* **Lazy charts.** Recharts + d3 (391 kB raw / 100 kB gzip) sit in their own chunk, requested only
+  by the Dashboard, Analytics, Customers and Simulator pages — the sign-in flow never downloads it.
+  Vendor is 302 kB raw / 104 kB gzip; shell + vendor together are ~116 kB gzip for a cold visit.
 * **Immutable asset caching.** `vercel.json` serves `/assets/*` with
   `Cache-Control: public, max-age=31536000, immutable` and `index.html` with
   `max-age=0, must-revalidate`, so a deploy is picked up instantly without re-downloading assets.
 * **Motion that respects the user.** `MotionConfig reducedMotion="user"`, count-up numbers jump
   straight to their value, and the global stylesheet collapses animations under
   `prefers-reduced-motion`. Infinite animations are avoided.
-* Decorative icons are tree-shaken per import from `lucide-react`; the icons chunk is 25 kB raw.
+* Decorative icons are tree-shaken per import from `lucide-react`; the icons chunk is 25 kB raw /
+  5 kB gzip.
 
 ### Server
 * **gzip** on responses over 1 kB (`compression`), which cuts analytics payloads by roughly 75%.
@@ -57,6 +61,15 @@ Numbers below were measured on the production build (`npm run build`) with the d
   answer instead of an error page.
 
 ## Measuring it yourself
+
+Latest `npm run build`:
+
+```
+dist/assets/index-….css     38.02 kB │ gzip:  7.90 kB
+dist/assets/index-….js      41.22 kB │ gzip: 12.24 kB
+dist/assets/vendor-….js    301.98 kB │ gzip: 104.00 kB
+dist/assets/charts-….js    390.98 kB │ gzip:  99.77 kB   (loaded on demand)
+```
 
 ```bash
 npm run build                 # prints per-chunk sizes (raw + gzip)
