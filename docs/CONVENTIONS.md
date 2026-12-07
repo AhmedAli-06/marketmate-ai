@@ -12,3 +12,26 @@
 - Naming: camelCase vars, PascalCase components, kebab-case files for non-components.
 - Commits: conventional commits.
 - Comments only where logic is non-obvious.
+
+## Testing
+- Every feature ships with tests: a unit test for pure logic (services, utils, schemas) and an
+  integration test for anything that touches the database or an HTTP route.
+- Server tests live in `server/test/unit` (no I/O) and `server/test/integration` (through
+  Supertest against the real app). Client tests sit next to the code as `*.test.jsx`.
+- Tests own their data: register a fresh user with `uniqueEmail()`, never reuse another test's rows,
+  and never touch the development database.
+- Component tests finish with `expect(await axe(container)).toHaveNoViolations()`.
+- Before committing, run `npm run verify` (lint, format check, tests, build) — CI runs the same
+  commands on every push.
+
+## Performance
+- Anything that renders on first paint earns its bytes; heavy libraries go behind a lazy route.
+- New query paths get an index in `server/src/config/db.js` and, if they aggregate, may use the
+  read-through cache in `server/src/utils/cache.js` (invalidate on write).
+- List endpoints accept `limit`/`offset` and report `X-Total-Count`.
+
+## Security
+- Validate every body, query and param with zod before it reaches a controller.
+- Never interpolate user input into SQL; go through the models.
+- Secrets only via `.env`; no key ever reaches the client bundle.
+- Rate-limit anything expensive (auth, AI) through `server/src/middleware/rate-limit.js`.
