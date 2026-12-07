@@ -20,7 +20,16 @@ export const campaignSchema = z.object({
   budget: z.coerce.number().min(0).optional().default(0),
   status: z.enum(['draft', 'active', 'completed']).optional().default('draft'),
   content: z
-    .array(z.object({ platform: z.string(), caption: z.string(), hashtags: z.array(z.string()).optional(), cta: z.string().optional() }).passthrough())
+    .array(
+      z
+        .object({
+          platform: z.string(),
+          caption: z.string(),
+          hashtags: z.array(z.string()).optional(),
+          cta: z.string().optional(),
+        })
+        .passthrough()
+    )
     .optional()
     .default([]),
   aiRationale: z.string().optional().nullable(),

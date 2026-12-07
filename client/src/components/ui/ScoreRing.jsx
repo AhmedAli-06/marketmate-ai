@@ -45,7 +45,9 @@ export default function ScoreRing({ total = 0, subs = [], size = 168, stroke = 9
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
           <div className="flex items-baseline gap-0.5">
-            <span className="tabular font-display text-[36px] font-bold leading-none text-ink">{Math.round(display)}</span>
+            <span className="tabular font-display text-[36px] font-bold leading-none text-ink">
+              {Math.round(display)}
+            </span>
             <span className="font-mono text-small text-ink-3">/100</span>
           </div>
           <span className="mt-1 font-mono text-micro uppercase tracking-wider text-ink-3">Score</span>

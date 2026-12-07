@@ -4,10 +4,14 @@ import { customers } from '../models/index.js';
 import { requireBusiness } from '../services/business.service.js';
 import { tagCustomers, summarizeSegments } from '../services/segmentation.service.js';
 import { parseCsv } from '../utils/csv.js';
+import { pagination, setPaginationHeaders } from '../utils/pagination.js';
 
 export const list = asyncHandler(async (req, res) => {
   const business = requireBusiness(req.user.id);
-  const rows = customers.findMany({ businessId: business.id }, { orderBy: 'name ASC' });
+  const { limit, offset } = pagination(req.query);
+  const total = customers.count({ businessId: business.id });
+  const rows = customers.findMany({ businessId: business.id }, { orderBy: 'name ASC', limit, offset });
+  setPaginationHeaders(res, { total, limit, offset });
   ok(res, tagCustomers(rows));
 });
 

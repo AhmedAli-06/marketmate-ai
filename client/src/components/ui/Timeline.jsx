@@ -40,7 +40,10 @@ export default function Timeline({ events = [], onPlan, className = '' }) {
                   </p>
                 </div>
               </div>
-              <ArrowUpRight size={15} className="shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink" />
+              <ArrowUpRight
+                size={15}
+                className="shrink-0 text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink"
+              />
             </div>
             <p className="mt-2.5 line-clamp-2 text-small text-ink-2">{event.note}</p>
           </button>

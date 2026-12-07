@@ -1,34 +1,258 @@
 [
-  { "id": "diwali", "name": "Diwali", "emoji": "🪔", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-11-08", "2027-10-29"], "note": "Festive gifting, family outings and sweets. Approximate lunar date." },
-  { "id": "eid", "name": "Eid-ul-Fitr", "emoji": "🌙", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-03-20", "2027-03-10"], "note": "Family meals and new clothes. Approximate lunar date." },
-  { "id": "ramzan", "name": "Ramzan begins", "emoji": "🌙", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-02-18", "2027-02-08"], "note": "Evening footfall after sunset; iftar combos work well." },
-  { "id": "ganesh", "name": "Ganesh Chaturthi", "emoji": "🐘", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-09-14", "2027-09-04"], "note": "Community celebrations and sweet boxes." },
-  { "id": "holi", "name": "Holi", "emoji": "🎨", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-03-04", "2027-03-22"], "note": "Colour-themed menus, thandai and group offers." },
-  { "id": "rakhi", "name": "Raksha Bandhan", "emoji": "🎗️", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-08-28", "2027-08-17"], "note": "Sibling gifting and family combos." },
-  { "id": "independence", "name": "Independence Day", "emoji": "🇮🇳", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-08-15", "2027-08-15"], "note": "Tricolour specials and patriotic posts." },
-  { "id": "republic", "name": "Republic Day", "emoji": "🇮🇳", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-01-26", "2027-01-26"], "note": "Long weekend and parade-day footfall." },
-  { "id": "exam-winter", "name": "Exam season", "emoji": "📚", "tags": ["café", "home-based", "other"], "dates": ["2026-12-10", "2027-03-01"], "note": "Students study in long shifts; combo meals and late-hour snacks." },
-  { "id": "ipl", "name": "IPL season", "emoji": "🏏", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-03-20", "2027-03-26"], "note": "Match-night combos and group tables." },
-  { "id": "monsoon", "name": "Monsoon", "emoji": "🌧️", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-06-01", "2027-06-01"], "note": "Hot drinks, delivery-friendly packs and rainy-day posts." },
-  { "id": "wedding", "name": "Wedding season", "emoji": "💍", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-12-15", "2027-11-10"], "note": "Mid-season push for gifting, grooming and group orders." },
-  { "id": "newyear-academic", "name": "New academic year", "emoji": "🎒", "tags": ["café", "retail", "home-based", "other"], "dates": ["2026-06-05", "2027-06-05"], "note": "Students return; starter kits and student offers." },
-  { "id": "valentine", "name": "Valentine's Day", "emoji": "💝", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-02-14", "2027-02-14"], "note": "Couple combos, gifting and date-night tables." },
-  { "id": "christmas", "name": "Christmas", "emoji": "🎄", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-12-25", "2027-12-25"], "note": "Year-end gifting, cakes and celebration menus." },
-  { "id": "newyear", "name": "New Year", "emoji": "🎉", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2027-01-01", "2028-01-01"], "note": "Midnight menus, resolution offers and January renewals." },
-  { "id": "sankranti", "name": "Makar Sankranti", "emoji": "🪁", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2027-01-14", "2028-01-14"], "note": "Til sweets, kite-flying and harvest specials." },
-  { "id": "pongal", "name": "Pongal", "emoji": "🌾", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2027-01-15", "2028-01-15"], "note": "Harvest festival; traditional menus and family meals." },
-  { "id": "onam", "name": "Onam", "emoji": "🌼", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-08-26", "2027-08-15"], "note": "Sadya menus and floral decor." },
-  { "id": "navratri", "name": "Navratri", "emoji": "💃", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-10-11", "2027-10-01"], "note": "Nine nights of fasting menus and garba nights." },
-  { "id": "dussehra", "name": "Dussehra", "emoji": "🏹", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-10-20", "2027-10-10"], "note": "Festive close-out and gifting." },
-  { "id": "karwa", "name": "Karwa Chauth", "emoji": "🌕", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-10-29", "2027-10-17"], "note": "Evening dining and gifting for couples." },
-  { "id": "childrens", "name": "Children's Day", "emoji": "🧒", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-11-14", "2027-11-14"], "note": "Kid-friendly combos and family offers." },
-  { "id": "mothers", "name": "Mother's Day", "emoji": "💐", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-05-10", "2027-05-09"], "note": "Gifting and family brunches." },
-  { "id": "fathers", "name": "Father's Day", "emoji": "👔", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-06-21", "2027-06-20"], "note": "Gifting and dining offers." },
-  { "id": "gandhi", "name": "Gandhi Jayanti", "emoji": "🕊️", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-10-02", "2027-10-02"], "note": "Dry day in many states; plan around it." },
-  { "id": "bhaidooj", "name": "Bhai Dooj", "emoji": "🎁", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-11-10", "2027-10-31"], "note": "Sibling gifting close to Diwali." },
-  { "id": "yearend", "name": "Year-end parties", "emoji": "🥂", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-12-18", "2027-12-18"], "note": "Office groups, bulk orders and celebration menus." },
-  { "id": "summer", "name": "Summer vacation", "emoji": "☀️", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-04-15", "2027-04-15"], "note": "Cold drinks, family outings and travel-friendly packs." },
-  { "id": "ugadi", "name": "Ugadi", "emoji": "🌸", "tags": ["café", "restaurant", "retail", "home-based", "other"], "dates": ["2026-03-19", "2027-04-07"], "note": "Karnataka new year; traditional menus and fresh starts." },
-  { "id": "salary-week", "name": "Salary week", "emoji": "💸", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-12-28", "2027-01-28"], "note": "First days after payday; treat-yourself offers convert." },
-  { "id": "weekend-brunch", "name": "Long weekend", "emoji": "🗓️", "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"], "dates": ["2026-12-12", "2027-01-09"], "note": "Plan a Saturday-Sunday push around the next long weekend." }
+  {
+    "id": "diwali",
+    "name": "Diwali",
+    "emoji": "🪔",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-11-08", "2027-10-29"],
+    "note": "Festive gifting, family outings and sweets. Approximate lunar date."
+  },
+  {
+    "id": "eid",
+    "name": "Eid-ul-Fitr",
+    "emoji": "🌙",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-03-20", "2027-03-10"],
+    "note": "Family meals and new clothes. Approximate lunar date."
+  },
+  {
+    "id": "ramzan",
+    "name": "Ramzan begins",
+    "emoji": "🌙",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-02-18", "2027-02-08"],
+    "note": "Evening footfall after sunset; iftar combos work well."
+  },
+  {
+    "id": "ganesh",
+    "name": "Ganesh Chaturthi",
+    "emoji": "🐘",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-09-14", "2027-09-04"],
+    "note": "Community celebrations and sweet boxes."
+  },
+  {
+    "id": "holi",
+    "name": "Holi",
+    "emoji": "🎨",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-03-04", "2027-03-22"],
+    "note": "Colour-themed menus, thandai and group offers."
+  },
+  {
+    "id": "rakhi",
+    "name": "Raksha Bandhan",
+    "emoji": "🎗️",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-08-28", "2027-08-17"],
+    "note": "Sibling gifting and family combos."
+  },
+  {
+    "id": "independence",
+    "name": "Independence Day",
+    "emoji": "🇮🇳",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-08-15", "2027-08-15"],
+    "note": "Tricolour specials and patriotic posts."
+  },
+  {
+    "id": "republic",
+    "name": "Republic Day",
+    "emoji": "🇮🇳",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-01-26", "2027-01-26"],
+    "note": "Long weekend and parade-day footfall."
+  },
+  {
+    "id": "exam-winter",
+    "name": "Exam season",
+    "emoji": "📚",
+    "tags": ["café", "home-based", "other"],
+    "dates": ["2026-12-10", "2027-03-01"],
+    "note": "Students study in long shifts; combo meals and late-hour snacks."
+  },
+  {
+    "id": "ipl",
+    "name": "IPL season",
+    "emoji": "🏏",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-03-20", "2027-03-26"],
+    "note": "Match-night combos and group tables."
+  },
+  {
+    "id": "monsoon",
+    "name": "Monsoon",
+    "emoji": "🌧️",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-06-01", "2027-06-01"],
+    "note": "Hot drinks, delivery-friendly packs and rainy-day posts."
+  },
+  {
+    "id": "wedding",
+    "name": "Wedding season",
+    "emoji": "💍",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-12-15", "2027-11-10"],
+    "note": "Mid-season push for gifting, grooming and group orders."
+  },
+  {
+    "id": "newyear-academic",
+    "name": "New academic year",
+    "emoji": "🎒",
+    "tags": ["café", "retail", "home-based", "other"],
+    "dates": ["2026-06-05", "2027-06-05"],
+    "note": "Students return; starter kits and student offers."
+  },
+  {
+    "id": "valentine",
+    "name": "Valentine's Day",
+    "emoji": "💝",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-02-14", "2027-02-14"],
+    "note": "Couple combos, gifting and date-night tables."
+  },
+  {
+    "id": "christmas",
+    "name": "Christmas",
+    "emoji": "🎄",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-12-25", "2027-12-25"],
+    "note": "Year-end gifting, cakes and celebration menus."
+  },
+  {
+    "id": "newyear",
+    "name": "New Year",
+    "emoji": "🎉",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2027-01-01", "2028-01-01"],
+    "note": "Midnight menus, resolution offers and January renewals."
+  },
+  {
+    "id": "sankranti",
+    "name": "Makar Sankranti",
+    "emoji": "🪁",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2027-01-14", "2028-01-14"],
+    "note": "Til sweets, kite-flying and harvest specials."
+  },
+  {
+    "id": "pongal",
+    "name": "Pongal",
+    "emoji": "🌾",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2027-01-15", "2028-01-15"],
+    "note": "Harvest festival; traditional menus and family meals."
+  },
+  {
+    "id": "onam",
+    "name": "Onam",
+    "emoji": "🌼",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-08-26", "2027-08-15"],
+    "note": "Sadya menus and floral decor."
+  },
+  {
+    "id": "navratri",
+    "name": "Navratri",
+    "emoji": "💃",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-10-11", "2027-10-01"],
+    "note": "Nine nights of fasting menus and garba nights."
+  },
+  {
+    "id": "dussehra",
+    "name": "Dussehra",
+    "emoji": "🏹",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-10-20", "2027-10-10"],
+    "note": "Festive close-out and gifting."
+  },
+  {
+    "id": "karwa",
+    "name": "Karwa Chauth",
+    "emoji": "🌕",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-10-29", "2027-10-17"],
+    "note": "Evening dining and gifting for couples."
+  },
+  {
+    "id": "childrens",
+    "name": "Children's Day",
+    "emoji": "🧒",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-11-14", "2027-11-14"],
+    "note": "Kid-friendly combos and family offers."
+  },
+  {
+    "id": "mothers",
+    "name": "Mother's Day",
+    "emoji": "💐",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-05-10", "2027-05-09"],
+    "note": "Gifting and family brunches."
+  },
+  {
+    "id": "fathers",
+    "name": "Father's Day",
+    "emoji": "👔",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-06-21", "2027-06-20"],
+    "note": "Gifting and dining offers."
+  },
+  {
+    "id": "gandhi",
+    "name": "Gandhi Jayanti",
+    "emoji": "🕊️",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-10-02", "2027-10-02"],
+    "note": "Dry day in many states; plan around it."
+  },
+  {
+    "id": "bhaidooj",
+    "name": "Bhai Dooj",
+    "emoji": "🎁",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-11-10", "2027-10-31"],
+    "note": "Sibling gifting close to Diwali."
+  },
+  {
+    "id": "yearend",
+    "name": "Year-end parties",
+    "emoji": "🥂",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-12-18", "2027-12-18"],
+    "note": "Office groups, bulk orders and celebration menus."
+  },
+  {
+    "id": "summer",
+    "name": "Summer vacation",
+    "emoji": "☀️",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-04-15", "2027-04-15"],
+    "note": "Cold drinks, family outings and travel-friendly packs."
+  },
+  {
+    "id": "ugadi",
+    "name": "Ugadi",
+    "emoji": "🌸",
+    "tags": ["café", "restaurant", "retail", "home-based", "other"],
+    "dates": ["2026-03-19", "2027-04-07"],
+    "note": "Karnataka new year; traditional menus and fresh starts."
+  },
+  {
+    "id": "salary-week",
+    "name": "Salary week",
+    "emoji": "💸",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-12-28", "2027-01-28"],
+    "note": "First days after payday; treat-yourself offers convert."
+  },
+  {
+    "id": "weekend-brunch",
+    "name": "Long weekend",
+    "emoji": "🗓️",
+    "tags": ["café", "restaurant", "retail", "home-based", "salon", "other"],
+    "dates": ["2026-12-12", "2027-01-09"],
+    "note": "Plan a Saturday-Sunday push around the next long weekend."
+  }
 ]

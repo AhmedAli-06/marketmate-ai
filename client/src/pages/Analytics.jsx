@@ -1,17 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BarChart3, TrendingUp } from 'lucide-react';
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import PageHeader from '../components/ui/PageHeader.jsx';
 import Card, { CardHeader } from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
@@ -123,9 +113,7 @@ export default function Analytics() {
         eyebrow="Analytics"
         title="What the numbers say"
         description="Reach, clicks and revenue from every campaign, in one honest view."
-        actions={
-          <Segmented options={RANGES} value={range} onChange={setRange} ariaLabel="Date range" />
-        }
+        actions={<Segmented options={RANGES} value={range} onChange={setRange} ariaLabel="Date range" />}
       />
 
       {!hasMetrics ? (
@@ -142,7 +130,11 @@ export default function Analytics() {
       ) : (
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
-            <Kpi label="Impressions" value={compactNumber(totals.impressions)} hint={`${totals.metricDays} days recorded`} />
+            <Kpi
+              label="Impressions"
+              value={compactNumber(totals.impressions)}
+              hint={`${totals.metricDays} days recorded`}
+            />
             <Kpi label="Reach" value={compactNumber(totals.reach)} hint="unique people" />
             <Kpi label="CTR" value={percent(totals.ctr, 2)} hint="benchmark 1–3%" />
             <Kpi label="Conversion" value={percent(totals.conversionRate, 1)} hint={`${totals.conversions} orders`} />
@@ -160,7 +152,11 @@ export default function Analytics() {
                   : 'No daily data in this window.'
               }
             />
-            <div className="h-[280px] w-full">
+            <div
+              className="h-[280px] w-full"
+              role="img"
+              aria-label="Area chart of daily revenue and spend for the selected window"
+            >
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                   <defs>
@@ -170,15 +166,44 @@ export default function Analytics() {
                     </linearGradient>
                   </defs>
                   <CartesianGrid vertical={false} stroke="var(--line)" strokeDasharray="3 6" />
-                  <XAxis dataKey="label" tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} minTickGap={24} />
-                  <YAxis tickLine={false} axisLine={false} tick={{ fontSize: 11, fill: 'var(--ink-3)' }} tickFormatter={(value) => compactNumber(value)} width={48} />
+                  <XAxis
+                    dataKey="label"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fontSize: 11, fill: 'var(--ink-3)' }}
+                    minTickGap={24}
+                  />
+                  <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fontSize: 11, fill: 'var(--ink-3)' }}
+                    tickFormatter={(value) => compactNumber(value)}
+                    width={48}
+                  />
                   <Tooltip
                     contentStyle={TOOLTIP_STYLE}
                     formatter={(value, name) => (name === 'revenue' ? inr(value) : inr(value))}
                     labelStyle={{ color: 'var(--ink-2)' }}
                   />
-                  <Area type="monotone" dataKey="revenue" name="Revenue" stroke="var(--accent)" strokeWidth={2.5} fill="url(#revenueFill)" activeDot={{ r: 4 }} />
-                  <Area type="monotone" dataKey="spend" name="Spend" stroke="var(--ink-3)" strokeWidth={1.5} fill="transparent" strokeDasharray="4 4" activeDot={{ r: 3 }} />
+                  <Area
+                    type="monotone"
+                    dataKey="revenue"
+                    name="Revenue"
+                    stroke="var(--accent)"
+                    strokeWidth={2.5}
+                    fill="url(#revenueFill)"
+                    activeDot={{ r: 4 }}
+                  />
+                  <Area
+                    type="monotone"
+                    dataKey="spend"
+                    name="Spend"
+                    stroke="var(--ink-3)"
+                    strokeWidth={1.5}
+                    fill="transparent"
+                    strokeDasharray="4 4"
+                    activeDot={{ r: 3 }}
+                  />
                 </AreaChart>
               </ResponsiveContainer>
             </div>
@@ -186,11 +211,24 @@ export default function Analytics() {
 
           <div className="grid gap-4 lg:grid-cols-[1fr_1.25fr]">
             <Card>
-              <CardHeader eyebrow="Campaign comparison" title="Revenue against spend" subtitle="Lifetime totals for campaigns with recorded metrics." />
+              <CardHeader
+                eyebrow="Campaign comparison"
+                title="Revenue against spend"
+                subtitle="Lifetime totals for campaigns with recorded metrics."
+              />
               {comparison.length ? (
-                <div className="h-[230px] w-full">
+                <div
+                  className="h-[230px] w-full"
+                  role="img"
+                  aria-label="Bar chart comparing lifetime revenue against spend for each campaign"
+                >
                   <ResponsiveContainer width="100%" height="100%">
-                    <BarChart data={comparison} layout="vertical" margin={{ top: 0, right: 12, left: 0, bottom: 0 }} barGap={4}>
+                    <BarChart
+                      data={comparison}
+                      layout="vertical"
+                      margin={{ top: 0, right: 12, left: 0, bottom: 0 }}
+                      barGap={4}
+                    >
                       <CartesianGrid horizontal={false} stroke="var(--line)" strokeDasharray="3 6" />
                       <XAxis type="number" hide />
                       <YAxis
@@ -218,7 +256,11 @@ export default function Analytics() {
                 eyebrow="All campaigns"
                 title="The league table"
                 subtitle="Sorted by revenue. Open a campaign to see the full story."
-                action={<Link to="/campaigns" className="text-small font-medium text-accent-text hover:underline">View all</Link>}
+                action={
+                  <Link to="/campaigns" className="text-small font-medium text-accent-text hover:underline">
+                    View all
+                  </Link>
+                }
               />
               <div className="overflow-x-auto">
                 <table className="w-full min-w-[560px] text-left text-small">
@@ -236,7 +278,10 @@ export default function Analytics() {
                     {overview.perCampaign.map((campaign) => (
                       <tr key={campaign.id} className="transition-colors hover:bg-surface-2/60">
                         <td className="py-3 pr-3">
-                          <Link to={`/campaigns/${campaign.id}`} className="block font-medium text-ink hover:text-accent-text">
+                          <Link
+                            to={`/campaigns/${campaign.id}`}
+                            className="block font-medium text-ink hover:text-accent-text"
+                          >
                             {campaign.title}
                           </Link>
                           <Badge dot tone={statusTone(campaign.status)} className="mt-1">
@@ -246,7 +291,9 @@ export default function Analytics() {
                         <td className="tabular py-3 pr-3 text-right text-ink-2">{inr(campaign.spend)}</td>
                         <td className="tabular py-3 pr-3 text-right text-ink">{inr(campaign.revenue)}</td>
                         <td className="tabular py-3 pr-3 text-right text-ink-2">{percent(campaign.ctr, 2)}</td>
-                        <td className="tabular py-3 pr-3 text-right text-ink-2">{percent(campaign.conversionRate, 1)}</td>
+                        <td className="tabular py-3 pr-3 text-right text-ink-2">
+                          {percent(campaign.conversionRate, 1)}
+                        </td>
                         <td className="tabular py-3 text-right font-medium text-ink">
                           {campaign.spend ? `${campaign.roi.toFixed(2)}x` : '—'}
                         </td>
@@ -263,9 +310,14 @@ export default function Analytics() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-micro font-semibold uppercase tracking-wide text-ink-3">Next step</p>
-                  <p className="mt-0.5 text-h3 font-medium text-ink">Pick the weakest campaign and ask for improvement ideas.</p>
+                  <p className="mt-0.5 text-h3 font-medium text-ink">
+                    Pick the weakest campaign and ask for improvement ideas.
+                  </p>
                 </div>
-                <Button as={Link} to={`/campaigns/${(overview.perCampaign.find((campaign) => campaign.metricDays > 0) || overview.perCampaign[0]).id}`}>
+                <Button
+                  as={Link}
+                  to={`/campaigns/${(overview.perCampaign.find((campaign) => campaign.metricDays > 0) || overview.perCampaign[0]).id}`}
+                >
                   <TrendingUp size={17} /> Analyze a campaign
                 </Button>
               </div>

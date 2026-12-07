@@ -56,11 +56,13 @@ export function makeRepo(table, jsonFields = []) {
       return decode(db.prepare(`SELECT * FROM ${table}${sql} LIMIT 1`).get(...values));
     },
 
-    findMany(where = {}, { orderBy = 'createdAt DESC', limit } = {}) {
+    findMany(where = {}, { orderBy = 'createdAt DESC', limit, offset } = {}) {
       const { sql, values } = whereClause(where);
-      const limitSql = limit ? ` LIMIT ${Number(limit)}` : '';
+      // LIMIT/OFFSET are coerced to integers so they can never carry SQL text.
+      const limitSql = limit ? ` LIMIT ${Math.max(0, Math.floor(Number(limit)))}` : '';
+      const offsetSql = offset ? ` OFFSET ${Math.max(0, Math.floor(Number(offset)))}` : '';
       return db
-        .prepare(`SELECT * FROM ${table}${sql} ORDER BY ${orderBy}${limitSql}`)
+        .prepare(`SELECT * FROM ${table}${sql} ORDER BY ${orderBy}${limitSql}${offsetSql}`)
         .all(...values)
         .map(decode);
     },

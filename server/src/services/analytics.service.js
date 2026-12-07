@@ -60,7 +60,8 @@ export function timeseries(businessId, filters = {}) {
       revenue: 0,
       spend: 0,
     };
-    for (const key of ['impressions', 'reach', 'clicks', 'conversions', 'revenue', 'spend']) entry[key] += Number(row[key]) || 0;
+    for (const key of ['impressions', 'reach', 'clicks', 'conversions', 'revenue', 'spend'])
+      entry[key] += Number(row[key]) || 0;
     byDate.set(row.date, entry);
   }
   return [...byDate.values()]

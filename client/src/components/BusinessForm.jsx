@@ -124,10 +124,14 @@ export default function BusinessForm({ mode = 'profile' }) {
         <Card>
           <p className="font-mono text-micro uppercase tracking-wider text-ink-3">Profile</p>
           <h2 className="mt-0.5 text-h2 font-semibold text-ink">The basics</h2>
-          <p className="mt-1 text-small text-ink-2">Every caption, campaign plan, and poster pulls from these details.</p>
+          <p className="mt-1 text-small text-ink-2">
+            Every caption, campaign plan, and poster pulls from these details.
+          </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <Field label="Business name">
-              {(id) => <Input id={id} required value={form.name} onChange={set('name')} placeholder="Brew & Bite Café" />}
+              {(id) => (
+                <Input id={id} required value={form.name} onChange={set('name')} placeholder="Brew & Bite Café" />
+              )}
             </Field>
             <Field label="Business type">
               {(id) => (
@@ -145,10 +149,22 @@ export default function BusinessForm({ mode = 'profile' }) {
             </Field>
             <Field label="Monthly marketing budget (₹)">
               {(id) => (
-                <Input id={id} type="number" min="0" step="100" value={form.monthlyBudget} onChange={set('monthlyBudget')} placeholder="8000" />
+                <Input
+                  id={id}
+                  type="number"
+                  min="0"
+                  step="100"
+                  value={form.monthlyBudget}
+                  onChange={set('monthlyBudget')}
+                  placeholder="8000"
+                />
               )}
             </Field>
-            <Field label="What do you sell?" className="sm:col-span-2" helper="One or two plain sentences. No jargon needed.">
+            <Field
+              label="What do you sell?"
+              className="sm:col-span-2"
+              helper="One or two plain sentences. No jargon needed."
+            >
               {(id) => (
                 <Textarea
                   id={id}
@@ -167,11 +183,18 @@ export default function BusinessForm({ mode = 'profile' }) {
         <Card>
           <p className="font-mono text-micro uppercase tracking-wider text-ink-3">Messaging</p>
           <h2 className="mt-0.5 text-h2 font-semibold text-ink">Voice and audience</h2>
-          <p className="mt-1 text-small text-ink-2">Keep AI copy sounding like your actual shop, on the channels you use.</p>
+          <p className="mt-1 text-small text-ink-2">
+            Keep AI copy sounding like your actual shop, on the channels you use.
+          </p>
           <div className="mt-5 space-y-4">
             <div>
               <p className="mb-2 text-small font-medium text-ink-2">Brand tone</p>
-              <Segmented options={TONES} value={form.tone} onChange={(value) => setForm((current) => ({ ...current, tone: value }))} ariaLabel="Brand tone" />
+              <Segmented
+                options={TONES}
+                value={form.tone}
+                onChange={(value) => setForm((current) => ({ ...current, tone: value }))}
+                ariaLabel="Brand tone"
+              />
             </div>
             <Field label="Target audience">
               {(id) => (
@@ -219,7 +242,12 @@ export default function BusinessForm({ mode = 'profile' }) {
                       className="h-11 w-12 cursor-pointer rounded-sm border border-line bg-surface-2 p-1"
                       aria-label="Brand colour"
                     />
-                    <Input value={form.brandColor} onChange={set('brandColor')} className="font-mono uppercase" maxLength={7} />
+                    <Input
+                      value={form.brandColor}
+                      onChange={set('brandColor')}
+                      className="font-mono uppercase"
+                      maxLength={7}
+                    />
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {COLOR_SWATCHES.map((swatch) => (
@@ -237,10 +265,24 @@ export default function BusinessForm({ mode = 'profile' }) {
               )}
             </Field>
             <Field label="WhatsApp number" helper="Include country code, digits only (e.g. 919876543210).">
-              {(id) => <Input id={id} value={form.whatsappNumber} onChange={set('whatsappNumber')} placeholder="919876543210" inputMode="tel" />}
+              {(id) => (
+                <Input
+                  id={id}
+                  value={form.whatsappNumber}
+                  onChange={set('whatsappNumber')}
+                  placeholder="919876543210"
+                  inputMode="tel"
+                />
+              )}
             </Field>
-            <Field label="Logo URL" className="sm:col-span-2" helper="Optional image URL displayed on exported posters.">
-              {(id) => <Input id={id} type="url" value={form.logoUrl} onChange={set('logoUrl')} placeholder="https://…" />}
+            <Field
+              label="Logo URL"
+              className="sm:col-span-2"
+              helper="Optional image URL displayed on exported posters."
+            >
+              {(id) => (
+                <Input id={id} type="url" value={form.logoUrl} onChange={set('logoUrl')} placeholder="https://…" />
+              )}
             </Field>
             <Field label="Default content language">
               {(id) => (
@@ -258,7 +300,10 @@ export default function BusinessForm({ mode = 'profile' }) {
       )}
 
       {error && (
-        <div className="flex items-start gap-2 rounded-sm border border-bad/30 bg-bad-soft px-3 py-2.5 text-small text-bad" role="alert">
+        <div
+          className="flex items-start gap-2 rounded-sm border border-bad/30 bg-bad-soft px-3 py-2.5 text-small text-bad"
+          role="alert"
+        >
           <AlertCircle size={16} className="mt-0.5 shrink-0" />
           {error}
         </div>
@@ -266,7 +311,18 @@ export default function BusinessForm({ mode = 'profile' }) {
 
       <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
         {mode === 'profile' && (
-          <Button type="button" variant="ghost" onClick={() => setForm({ ...EMPTY, ...(business || {}), logoUrl: business?.logoUrl || '', whatsappNumber: business?.whatsappNumber || '' })}>
+          <Button
+            type="button"
+            variant="ghost"
+            onClick={() =>
+              setForm({
+                ...EMPTY,
+                ...(business || {}),
+                logoUrl: business?.logoUrl || '',
+                whatsappNumber: business?.whatsappNumber || '',
+              })
+            }
+          >
             Reset
           </Button>
         )}

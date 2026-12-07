@@ -20,7 +20,32 @@ function rng(seed) {
   };
 }
 
-const FIRST = ['Aarav', 'Aditi', 'Akash', 'Ananya', 'Arjun', 'Bhavya', 'Chaitra', 'Deepak', 'Divya', 'Farhan', 'Gaurav', 'Ishita', 'Karan', 'Kavya', 'Meera', 'Nikhil', 'Pooja', 'Rahul', 'Riya', 'Sahil', 'Sneha', 'Tanvi', 'Varun', 'Zoya'];
+const FIRST = [
+  'Aarav',
+  'Aditi',
+  'Akash',
+  'Ananya',
+  'Arjun',
+  'Bhavya',
+  'Chaitra',
+  'Deepak',
+  'Divya',
+  'Farhan',
+  'Gaurav',
+  'Ishita',
+  'Karan',
+  'Kavya',
+  'Meera',
+  'Nikhil',
+  'Pooja',
+  'Rahul',
+  'Riya',
+  'Sahil',
+  'Sneha',
+  'Tanvi',
+  'Varun',
+  'Zoya',
+];
 const LAST = ['Sharma', 'Patil', 'Reddy', 'Khan', 'Naik', 'Joshi', 'Rao', 'Kulkarni'];
 
 function seedPeople(rand) {

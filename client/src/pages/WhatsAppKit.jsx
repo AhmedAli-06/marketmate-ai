@@ -116,7 +116,14 @@ export default function WhatsAppKit() {
   }
 
   if (error && !products.length) {
-    return <EmptyState icon="chart" title="Could not load your WhatsApp kit" description={error} action={<Button onClick={() => window.location.reload()}>Try again</Button>} />;
+    return (
+      <EmptyState
+        icon="chart"
+        title="Could not load your WhatsApp kit"
+        description={error}
+        action={<Button onClick={() => window.location.reload()}>Try again</Button>}
+      />
+    );
   }
 
   return (
@@ -199,7 +206,11 @@ export default function WhatsAppKit() {
 
         <div className="space-y-4">
           <Card>
-            <CardHeader eyebrow="Audience" title="Send to a segment" subtitle="Numbers come from the customers you already have." />
+            <CardHeader
+              eyebrow="Audience"
+              title="Send to a segment"
+              subtitle="Numbers come from the customers you already have."
+            />
             <Field label="Segment">
               {(id) => (
                 <Select id={id} value={segmentName} onChange={(event) => setSegmentName(event.target.value)}>
@@ -234,25 +245,45 @@ export default function WhatsAppKit() {
                 <p className="px-3 py-4 text-small text-ink-3">No phone numbers in this segment yet.</p>
               )}
             </div>
-            {recipients.length > 40 && <p className="mt-1 text-small text-ink-3">Showing the first 40. Copying includes all numbers.</p>}
+            {recipients.length > 40 && (
+              <p className="mt-1 text-small text-ink-3">Showing the first 40. Copying includes all numbers.</p>
+            )}
           </Card>
 
           <Card>
             <CardHeader
               eyebrow="Share"
               title="Click-to-chat and QR"
-              subtitle={business?.whatsappNumber ? 'Customers open a chat with you, message already written.' : 'Add your WhatsApp number in the business profile to unlock the link.'}
+              subtitle={
+                business?.whatsappNumber
+                  ? 'Customers open a chat with you, message already written.'
+                  : 'Add your WhatsApp number in the business profile to unlock the link.'
+              }
             />
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
               <div ref={qrRef} className="rounded-md bg-white p-2 shadow-s1">
-                <QRCodeCanvas value={waLink || `https://wa.me/?text=${encodeURIComponent(message || 'Hello!')}`} size={132} bgColor="#FFFFFF" fgColor="#14130F" level="M" />
+                <QRCodeCanvas
+                  value={waLink || `https://wa.me/?text=${encodeURIComponent(message || 'Hello!')}`}
+                  size={132}
+                  bgColor="#FFFFFF"
+                  fgColor="#14130F"
+                  level="M"
+                />
               </div>
               <div className="w-full min-w-0 flex-1 space-y-2">
                 <Button onClick={downloadQr} variant="secondary" size="sm" className="w-full">
                   <Download size={15} /> Download QR
                 </Button>
                 {waLink ? (
-                  <Button as="a" href={waLink} target="_blank" rel="noreferrer" variant="ghost" size="sm" className="w-full">
+                  <Button
+                    as="a"
+                    href={waLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    variant="ghost"
+                    size="sm"
+                    className="w-full"
+                  >
                     <ExternalLink size={15} /> Open in WhatsApp
                   </Button>
                 ) : (

@@ -19,7 +19,15 @@ export default function Sparkline({ data = [], width = 104, height = 32, classNa
   if (values.length < 2) {
     return (
       <svg width={width} height={height} className={className} aria-hidden="true">
-        <line x1="0" y1={height / 2} x2={width} y2={height / 2} stroke="var(--line)" strokeWidth="2" strokeDasharray="4 4" />
+        <line
+          x1="0"
+          y1={height / 2}
+          x2={width}
+          y2={height / 2}
+          stroke="var(--line)"
+          strokeWidth="2"
+          strokeDasharray="4 4"
+        />
       </svg>
     );
   }
@@ -46,7 +54,14 @@ export default function Sparkline({ data = [], width = 104, height = 32, classNa
         </linearGradient>
       </defs>
       <path d={area} fill={`url(#${gradId})`} />
-      <path d={line} fill="none" stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d={line}
+        fill="none"
+        stroke="var(--accent)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
       <circle cx={last[0]} cy={last[1]} r="3" fill="var(--accent)" stroke="var(--surface)" strokeWidth="1.5" />
     </svg>
   );

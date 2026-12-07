@@ -13,7 +13,7 @@ import {
 import PageHeader from '../components/ui/PageHeader.jsx';
 import Card, { CardHeader } from '../components/ui/Card.jsx';
 import Button from '../components/ui/Button.jsx';
-import Badge, { AIBadge } from '../components/ui/Badge.jsx';
+import { AIBadge } from '../components/ui/Badge.jsx';
 import CopyButton from '../components/ui/CopyButton.jsx';
 import EmptyState from '../components/ui/EmptyState.jsx';
 import { CardSkeleton } from '../components/ui/Skeleton.jsx';
@@ -131,7 +131,11 @@ export default function ContentStudio() {
   if (!products.length) {
     return (
       <>
-        <PageHeader eyebrow="Content Studio" title="Write the first post" description="Add a product, then generate captions in your voice." />
+        <PageHeader
+          eyebrow="Content Studio"
+          title="Write the first post"
+          description="Add a product, then generate captions in your voice."
+        />
         <EmptyState
           title="No products yet"
           description="MarketMate needs to know what you sell before it can write about it."
@@ -229,7 +233,10 @@ export default function ContentStudio() {
 
         <div className="min-w-0">
           {error && (
-            <div className="mb-4 flex items-start justify-between gap-3 rounded-md border border-bad/30 bg-bad-soft px-4 py-3 text-small text-bad" role="alert">
+            <div
+              className="mb-4 flex items-start justify-between gap-3 rounded-md border border-bad/30 bg-bad-soft px-4 py-3 text-small text-bad"
+              role="alert"
+            >
               <span className="flex items-start gap-2">
                 <AlertCircle size={16} className="mt-0.5 shrink-0" /> {error}
               </span>
@@ -278,7 +285,10 @@ export default function ContentStudio() {
                       <span className="font-mono text-micro text-ink-3">VARIANT 0{index + 1}</span>
                     </div>
                     <div className="flex items-center gap-1">
-                      <CopyButton text={`${post.caption}\n\n${(post.hashtags || []).join(' ')}\n\n${post.cta}`} label="Copy" />
+                      <CopyButton
+                        text={`${post.caption}\n\n${(post.hashtags || []).join(' ')}\n\n${post.cta}`}
+                        label="Copy"
+                      />
                       <Button variant="ghost" size="sm" onClick={() => saveToCampaign(post)}>
                         Use in campaign <ArrowRight size={14} />
                       </Button>
@@ -297,7 +307,9 @@ export default function ContentStudio() {
                       </div>
                       {post.postIdea && (
                         <div className="rounded-sm bg-surface-2/70 px-3 py-2 text-small text-ink-2">
-                          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-3">Visual direction</span>
+                          <span className="font-mono text-[10px] uppercase tracking-wider text-ink-3">
+                            Visual direction
+                          </span>
                           <p className="mt-0.5">{post.postIdea}</p>
                         </div>
                       )}

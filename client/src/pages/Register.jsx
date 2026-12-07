@@ -77,7 +77,10 @@ export default function Register() {
         </Field>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-sm border border-bad/30 bg-bad-soft px-3 py-2.5 text-small text-bad" role="alert">
+          <div
+            className="flex items-start gap-2 rounded-sm border border-bad/30 bg-bad-soft px-3 py-2.5 text-small text-bad"
+            role="alert"
+          >
             <AlertCircle size={16} className="mt-0.5 shrink-0" />
             {error}
           </div>

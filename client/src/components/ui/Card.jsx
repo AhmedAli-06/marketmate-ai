@@ -6,7 +6,14 @@ const VARIANTS = {
   subtle: 'border-line bg-surface-2/60',
 };
 
-export default function Card({ as: Tag = 'div', interactive = false, variant = 'default', className, children, ...props }) {
+export default function Card({
+  as: Tag = 'div',
+  interactive = false,
+  variant = 'default',
+  className,
+  children,
+  ...props
+}) {
   return (
     <Tag
       className={clsx(

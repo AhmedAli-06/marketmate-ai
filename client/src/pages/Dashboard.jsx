@@ -35,7 +35,13 @@ import * as productApi from '../api/business.js';
 import { compactNumber, dateLabel, inr, percent, statusTone } from '../utils/format.js';
 
 const SEGMENT_COLORS = ['var(--accent)', 'var(--ink)', 'var(--info)', 'var(--good)', 'var(--ink-3)'];
-const ACTION_PATHS = { content: '/content', campaign: '/planner', offer: '/simulator', poster: '/poster', metrics: '/analytics' };
+const ACTION_PATHS = {
+  content: '/content',
+  campaign: '/planner',
+  offer: '/simulator',
+  poster: '/poster',
+  metrics: '/analytics',
+};
 
 function campaignProgress(startDate, endDate) {
   if (!startDate || !endDate) return null;
@@ -146,7 +152,11 @@ export default function Dashboard() {
         icon="chart"
         title="Could not load your dashboard"
         description={error}
-        action={<Button onClick={load}><RefreshCw size={15} /> Try again</Button>}
+        action={
+          <Button onClick={load}>
+            <RefreshCw size={15} /> Try again
+          </Button>
+        }
       />
     );
   }
@@ -186,7 +196,9 @@ export default function Dashboard() {
       {(!products.length || !campaigns.length) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-line border-l-2 border-l-accent bg-surface px-4 py-3 shadow-s1">
           <p className="text-body text-ink">
-            {!products.length ? 'Add your first product so MarketMate can tailor copy and offers.' : 'Products added — plan your first campaign to track results.'}
+            {!products.length
+              ? 'Add your first product so MarketMate can tailor copy and offers.'
+              : 'Products added — plan your first campaign to track results.'}
           </p>
           <Button as={Link} to={!products.length ? '/products' : '/planner'} size="sm">
             {!products.length ? 'Add product' : 'Plan campaign'} <ArrowRight size={15} />
@@ -200,7 +212,9 @@ export default function Dashboard() {
             <div>
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <p className="font-mono text-micro font-medium uppercase tracking-[0.06em] text-ink-3">Performance index</p>
+                  <p className="font-mono text-micro font-medium uppercase tracking-[0.06em] text-ink-3">
+                    Performance index
+                  </p>
                   <h2 className="mt-0.5 text-h2 font-semibold text-ink">Growth Score</h2>
                 </div>
                 <Badge dot tone={growth.total >= 70 ? 'good' : growth.total >= 45 ? 'warn' : 'bad'}>
@@ -263,7 +277,9 @@ export default function Dashboard() {
               ) : (
                 <div className="mt-4">
                   <h2 className="text-h2 font-semibold text-ink">Preparing your next move</h2>
-                  <p className="mt-1 text-body text-ink-2">Add a product or campaign so MarketMate can recommend today’s priority.</p>
+                  <p className="mt-1 text-body text-ink-2">
+                    Add a product or campaign so MarketMate can recommend today’s priority.
+                  </p>
                   <Button as={Link} to="/products" className="mt-4" size="md">
                     Add product
                   </Button>
@@ -293,17 +309,35 @@ export default function Dashboard() {
 
         <motion.div {...fadeUp(2)} className="md:col-span-4">
           <Card interactive className="h-full">
-            <Stat label="Total reach" value={overview.totals.reach} format={compactNumber} spark={reachSpark} hint="all recorded days" />
+            <Stat
+              label="Total reach"
+              value={overview.totals.reach}
+              format={compactNumber}
+              spark={reachSpark}
+              hint="all recorded days"
+            />
           </Card>
         </motion.div>
         <motion.div {...fadeUp(3)} className="md:col-span-4">
           <Card interactive className="h-full">
-            <Stat label="Click-through rate" value={overview.totals.ctr * 100} format={(value) => percent(value / 100, 2)} spark={ctrSpark} hint="benchmark 1–3%" />
+            <Stat
+              label="Click-through rate"
+              value={overview.totals.ctr * 100}
+              format={(value) => percent(value / 100, 2)}
+              spark={ctrSpark}
+              hint="benchmark 1–3%"
+            />
           </Card>
         </motion.div>
         <motion.div {...fadeUp(4)} className="md:col-span-4">
           <Card interactive className="h-full">
-            <Stat label="Tracked revenue" value={overview.totals.revenue} format={inr} spark={revenueSpark} hint="across campaigns" />
+            <Stat
+              label="Tracked revenue"
+              value={overview.totals.revenue}
+              format={inr}
+              spark={revenueSpark}
+              hint="across campaigns"
+            />
           </Card>
         </motion.div>
 
@@ -344,7 +378,9 @@ export default function Dashboard() {
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-h3 font-semibold text-ink">{activeCampaign.title}</h3>
-                    <Badge dot tone={statusTone(activeCampaign.status)}>{activeCampaign.status}</Badge>
+                    <Badge dot tone={statusTone(activeCampaign.status)}>
+                      {activeCampaign.status}
+                    </Badge>
                   </div>
                   <p className="mt-1.5 flex items-center gap-1.5 text-small text-ink-2">
                     <Calendar size={14} className="text-ink-3" />
@@ -376,7 +412,10 @@ export default function Dashboard() {
                   <span className="tabular text-ink">{progressPct}%</span>
                 </div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
-                  <div className="h-full rounded-full bg-ink transition-[width] duration-500" style={{ width: `${Math.max(4, progressPct)}%` }} />
+                  <div
+                    className="h-full rounded-full bg-ink transition-[width] duration-500"
+                    style={{ width: `${Math.max(4, progressPct)}%` }}
+                  />
                 </div>
               </div>
             )}
@@ -388,19 +427,41 @@ export default function Dashboard() {
             <CardHeader
               eyebrow="Segments"
               title="Revenue distribution"
-              action={<Link to="/customers" className="text-small font-medium text-ink-2 hover:text-ink hover:underline">Manage</Link>}
+              action={
+                <Link to="/customers" className="text-small font-medium text-ink-2 hover:text-ink hover:underline">
+                  Manage
+                </Link>
+              }
             />
-            <div className="relative h-[160px]">
+            <div
+              className="relative h-[160px]"
+              role="img"
+              aria-label="Donut chart of revenue share by customer segment"
+            >
               <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
-                  <Pie data={segments} dataKey="revenue" nameKey="name" innerRadius={48} outerRadius={70} paddingAngle={2} stroke="none">
+                  <Pie
+                    data={segments}
+                    dataKey="revenue"
+                    nameKey="name"
+                    innerRadius={48}
+                    outerRadius={70}
+                    paddingAngle={2}
+                    stroke="none"
+                  >
                     {segments.map((segment, index) => (
                       <Cell key={segment.name} fill={SEGMENT_COLORS[index % SEGMENT_COLORS.length]} />
                     ))}
                   </Pie>
                   <Tooltip
                     formatter={(value) => inr(value)}
-                    contentStyle={{ background: 'var(--surface)', border: '1px solid var(--line)', borderRadius: 8, boxShadow: 'var(--shadow-2)', fontSize: 12 }}
+                    contentStyle={{
+                      background: 'var(--surface)',
+                      border: '1px solid var(--line)',
+                      borderRadius: 8,
+                      boxShadow: 'var(--shadow-2)',
+                      fontSize: 12,
+                    }}
                   />
                 </PieChart>
               </ResponsiveContainer>
@@ -413,7 +474,10 @@ export default function Dashboard() {
               {segments.map((segment, index) => (
                 <div key={segment.name} className="flex items-center justify-between gap-3 text-small">
                   <span className="flex items-center gap-2 text-ink-2">
-                    <span className="h-2 w-2 rounded-full" style={{ background: SEGMENT_COLORS[index % SEGMENT_COLORS.length] }} />
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ background: SEGMENT_COLORS[index % SEGMENT_COLORS.length] }}
+                    />
                     {segment.name}
                   </span>
                   <span className="tabular font-mono text-micro text-ink-3">
@@ -435,14 +499,19 @@ export default function Dashboard() {
                     {recentCampaigns.map((campaign) => (
                       <li key={campaign.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
                         <div className="min-w-0">
-                          <Link to={`/campaigns/${campaign.id}`} className="text-body font-medium text-ink transition hover:text-accent-text">
+                          <Link
+                            to={`/campaigns/${campaign.id}`}
+                            className="text-body font-medium text-ink transition hover:text-accent-text"
+                          >
                             {campaign.title}
                           </Link>
                           <p className="font-mono text-micro capitalize text-ink-3">
                             {campaign.goal} · {dateLabel(campaign.startDate, { day: 'numeric', month: 'short' })}
                           </p>
                         </div>
-                        <Badge dot tone={statusTone(campaign.status)}>{campaign.status}</Badge>
+                        <Badge dot tone={statusTone(campaign.status)}>
+                          {campaign.status}
+                        </Badge>
                       </li>
                     ))}
                   </ul>
@@ -453,9 +522,17 @@ export default function Dashboard() {
               <div className="rounded-md border border-line bg-surface-2/50 p-4">
                 <p className="font-mono text-micro font-medium uppercase tracking-[0.06em] text-ink-3">Quick actions</p>
                 <div className="mt-2.5 space-y-1">
-                  <Link to="/customers" className="group flex min-h-[38px] items-center justify-between gap-2 rounded-sm px-2.5 text-small font-medium text-ink transition hover:bg-surface">
-                    <span className="flex items-center gap-2"><Users size={14} className="text-ink-3" /> Review customer segments</span>
-                    <ArrowRight size={14} className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                  <Link
+                    to="/customers"
+                    className="group flex min-h-[38px] items-center justify-between gap-2 rounded-sm px-2.5 text-small font-medium text-ink transition hover:bg-surface"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Users size={14} className="text-ink-3" /> Review customer segments
+                    </span>
+                    <ArrowRight
+                      size={14}
+                      className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                    />
                   </Link>
                   {topProduct && (
                     <Link
@@ -463,16 +540,26 @@ export default function Dashboard() {
                       state={{ prefill: { productId: topProduct.id } }}
                       className="group flex min-h-[38px] items-center justify-between gap-2 rounded-sm px-2.5 text-small font-medium text-ink transition hover:bg-surface"
                     >
-                      <span className="flex items-center gap-2"><ImageIcon size={14} className="text-ink-3" /> Design poster for {topProduct.name}</span>
-                      <ArrowRight size={14} className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                      <span className="flex items-center gap-2">
+                        <ImageIcon size={14} className="text-ink-3" /> Design poster for {topProduct.name}
+                      </span>
+                      <ArrowRight
+                        size={14}
+                        className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                      />
                     </Link>
                   )}
                   <Link
                     to="/digest"
                     className="group flex min-h-[38px] items-center justify-between gap-2 rounded-sm px-2.5 text-small font-medium text-ink transition hover:bg-surface"
                   >
-                    <span className="flex items-center gap-2"><FileText size={14} className="text-ink-3" /> Read weekly digest</span>
-                    <ArrowRight size={14} className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink" />
+                    <span className="flex items-center gap-2">
+                      <FileText size={14} className="text-ink-3" /> Read weekly digest
+                    </span>
+                    <ArrowRight
+                      size={14}
+                      className="text-ink-3 transition-transform group-hover:translate-x-0.5 group-hover:text-ink"
+                    />
                   </Link>
                 </div>
               </div>
