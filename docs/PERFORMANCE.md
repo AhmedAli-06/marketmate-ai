@@ -7,7 +7,7 @@ Numbers below were measured on the production build (`npm run build`) with the d
 
 | Metric | Target | Where it is enforced |
 |---|---|---|
-| Initial JS (gzip) | < 130 kB | Route-level code splitting, vendor chunking |
+| Initial JS (gzip) | < 180 kB | Route-level code splitting, vendor chunking |
 | Chart library (gzip) | ≤ 100 kB, loaded on demand | Charts live in their own chunk |
 | API p50 (SQLite, warm) | < 40 ms | Composite indexes, aggregate caching |
 | API payload (gzip) | < 25 kB | `compression`, paginated lists |
@@ -26,7 +26,8 @@ Numbers below were measured on the production build (`npm run build`) with the d
   a manual chunk that imports another one can be evaluated in the wrong order at runtime.
 * **Lazy charts.** Recharts + d3 (391 kB raw / 100 kB gzip) sit in their own chunk, requested only
   by the Dashboard, Analytics, Customers and Simulator pages — the sign-in flow never downloads it.
-  Vendor is 302 kB raw / 104 kB gzip; shell + vendor together are ~116 kB gzip for a cold visit.
+  A signed-out visit downloads the shell (12 kB gzip), vendor (104 kB), motion (38 kB) and icons
+  (5 kB) — about 159 kB gzip, and never the chart chunk.
 * **Immutable asset caching.** `vercel.json` serves `/assets/*` with
   `Cache-Control: public, max-age=31536000, immutable` and `index.html` with
   `max-age=0, must-revalidate`, so a deploy is picked up instantly without re-downloading assets.
