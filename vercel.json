@@ -3,12 +3,12 @@
   "outputDirectory": "client/dist",
   "installCommand": "npm install && npm --prefix server install && npm --prefix client install",
   "functions": {
-    "api/[[...path]].js": {
+    "api/[...path].js": {
       "maxDuration": 60,
       "includeFiles": "server/src/seed/pulse.json"
     }
   },
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }
