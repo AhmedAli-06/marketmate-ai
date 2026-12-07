@@ -1,0 +1,14 @@
+# Conventions
+- ES modules everywhere. async/await, no callbacks.
+- Express: routes thin, controllers call services, services hold logic. Repositories only touch SQL.
+- Response shape: success `{ ok: true, data }`, error `{ ok: false, error: "message" }` with correct HTTP codes.
+- Central error handler middleware. Controllers use an asyncHandler wrapper.
+- SQLite tables: timestamps as ISO strings, explicit required fields, indexes on business refs. JSON columns parsed in the repository.
+- React: function components + hooks, one component per file, pages in /pages, shared UI in /components.
+- API calls only through client/src/api/*.js.
+- Loading, empty and error states for every data view.
+- Tailwind only, no custom CSS files beyond index.css. Mobile-friendly layout.
+- All UI follows docs/DESIGN.md tokens; no hardcoded hex outside tokens.
+- Naming: camelCase vars, PascalCase components, kebab-case files for non-components.
+- Commits: conventional commits.
+- Comments only where logic is non-obvious.
